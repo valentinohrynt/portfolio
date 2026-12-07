@@ -12,6 +12,7 @@ import Projects from './Projects';
 import Experience from './Experience';
 import Skills from './Skills';
 import Highlights from './Highlights';
+import MotionLab from './MotionLab';
 import profileImage from '../assets/images/profile.png';
 
 const copy = {
@@ -92,6 +93,21 @@ const Portfolio = () => {
   useEffect(() => {
     document.documentElement.lang = language === 'id' ? 'id' : 'en';
   }, [language]);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const targets = document.querySelectorAll('.editorial-heading, .editorial-copy, .motion-copy, .voxel-panel, .portfolio-section h2, .portfolio-section .craft-card, .contact-panel');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('motion-reveal');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    targets.forEach(target => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="portfolio-shell min-h-screen bg-dark-950 text-slate-100 selection:bg-sky-500/20 selection:text-sky-300">
@@ -230,6 +246,8 @@ const Portfolio = () => {
           </section>
           <div className="opening-transition" aria-hidden="true" />
         </div>
+
+        <MotionLab language={language} />
 
         {/* Sub-components */}
         <div id="capabilities">
