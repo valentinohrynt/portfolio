@@ -12,7 +12,6 @@ import Projects from './Projects';
 import Experience from './Experience';
 import Skills from './Skills';
 import Highlights from './Highlights';
-import MotionLab from './MotionLab';
 import profileImage from '../assets/images/profile.png';
 
 const copy = {
@@ -116,7 +115,7 @@ const Portfolio = () => {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
     if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const targets = document.querySelectorAll('.editorial-heading, .editorial-copy, .motion-copy, .voxel-panel, .portfolio-section h2, .portfolio-section .craft-card, .contact-panel');
+    const targets = document.querySelectorAll('.editorial-heading, .editorial-copy, .portfolio-section h2, .portfolio-section .craft-card, .contact-panel');
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -321,8 +320,6 @@ const Portfolio = () => {
           </section>
           <div className="opening-transition" aria-hidden="true" />
         </div>
-
-        <MotionLab language={language} />
 
         {/* Sub-components */}
         <div id="capabilities">
