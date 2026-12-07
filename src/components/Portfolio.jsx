@@ -109,17 +109,71 @@ const Portfolio = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const root = document.querySelector('.portfolio-shell');
+    if (!root) return undefined;
+    const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let active = null, frame = 0, point = null;
+    const reset = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      if (active) {
+        active.classList.remove('pointer-active');
+        ['--mx','--my','--rx','--ry'].forEach(prop => active.style.removeProperty(prop));
+      }
+      active = null;
+      point = null;
+    };
+    const move = event => {
+      if (event.pointerType !== 'mouse' || (reduce && reduce.matches)) return;
+      const card = event.target.closest('.craft-card');
+      if (!card || !root.contains(card)) { reset(); return; }
+      if (active !== card) { reset(); active = card; }
+      point = [event.clientX,event.clientY];
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!active || !point) return;
+        const rect = active.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.min(1, Math.max(0,(point[0]-rect.left)/rect.width));
+        const y = Math.min(1, Math.max(0,(point[1]-rect.top)/rect.height));
+        active.style.setProperty('--mx',(x*100)+'%');
+        active.style.setProperty('--my',(y*100)+'%');
+        active.style.setProperty('--rx',((.5-y)*8)+'deg');
+        active.style.setProperty('--ry',((x-.5)*9)+'deg');
+        active.classList.add('pointer-active');
+      });
+    };
+    const out = event => {
+      if (active && (!event.relatedTarget || !active.contains(event.relatedTarget))) reset();
+    };
+    root.addEventListener('pointermove', move, { passive:true });
+    root.addEventListener('pointerout', out, { passive:true });
+    root.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    if (reduce && reduce.addEventListener) reduce.addEventListener('change', reset);
+    return () => {
+      reset();
+      root.removeEventListener('pointermove',move);
+      root.removeEventListener('pointerout',out);
+      root.removeEventListener('pointercancel',reset);
+      window.removeEventListener('blur',reset);
+      if (reduce && reduce.removeEventListener) reduce.removeEventListener('change',reset);
+    };
+  }, []);
+
   return (
     <div className="portfolio-shell min-h-screen bg-dark-950 text-slate-100 selection:bg-sky-500/20 selection:text-sky-300">
       {/* Top Navbar */}
       <header className="site-nav sticky top-0 z-40">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between px-6">
           <a href="#top" className="brand-mark font-semibold text-sm tracking-tight text-slate-100 hover:text-sky-400 transition">
             <span aria-hidden="true" className="brand-symbol">V</span> valentino.
           </a>
 
-          <div className="hidden lg:flex items-center gap-5">
-            <nav className="flex items-center gap-5 text-xs text-slate-300">
+          <div className="hidden xl:flex items-center gap-5">
+            <nav className="flex items-center gap-5 text-sm text-slate-300">
               {text.nav.map((item) => (
                 <a
                   key={item.href}
@@ -148,7 +202,7 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <div className="flex items-center rounded-md border border-dark-800 bg-dark-900 p-0.5 font-mono text-[11px]">
               {['id', 'en'].map((l) => (
                 <button
@@ -178,7 +232,7 @@ const Portfolio = () => {
         </div>
 
         {menuOpen && (
-          <nav id="mobile-navigation" className="border-t border-dark-800 bg-dark-950 px-6 py-4 lg:hidden text-sm space-y-2">
+          <nav id="mobile-navigation" className="border-t border-dark-800 bg-dark-950 px-6 py-4 xl:hidden text-sm space-y-2">
             {text.nav.map((item) => (
               <a
                 key={item.href}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import ProjectMotion from './ProjectMotion';
 import { ExternalLink, Github, Lock, X } from 'lucide-react';
 
 const baseProjects = [
@@ -210,6 +211,30 @@ const copy = {
 
 const Projects = ({ language = 'id' }) => {
   const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
+  useEffect(() => {
+    if (!selected) return undefined;
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const dialog = dialogRef.current;
+    if (dialog) dialog.focus();
+    const keydown = event => {
+      if (event.key === 'Escape') setSelected(null);
+      if (event.key !== 'Tab' || !dialog) return;
+      const items = Array.from(dialog.querySelectorAll('button:not([disabled]), a[href]'));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length-1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener('keydown', keydown);
+      if (previous && previous.isConnected && typeof previous.focus === 'function') previous.focus();
+    };
+  }, [selected]);
   const text = copy[language];
   const list = baseProjects.map((p) => ({ ...p, ...p[language] }));
 
@@ -222,17 +247,11 @@ const Projects = ({ language = 'id' }) => {
           <p className="mt-2 text-sm text-slate-400 max-w-xl">{text.intro}</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="project-grid grid gap-6 lg:grid-cols-2">
           {list.map((proj, index) => (
             <div key={proj.title} className="project-card craft-card p-6 flex flex-col justify-between">
               <div>
-                <div className={'project-art project-art-' + (index % 3)} aria-hidden="true">
-                  <div className="project-orbit" />
-                  <div className="project-window">
-                    <div className="project-window-top"><i /><i /><i /><span>{String(index + 1).padStart(2, '0')}</span></div>
-                    <div className="project-window-body"><span>{proj.type}</span><strong>{proj.title}</strong><div className="project-window-stack">{proj.stack.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-                  </div>
-                </div>
+                <ProjectMotion project={proj} index={index} language={language} />
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-xs font-medium text-sky-400/90">{proj.type}</span>
                   {proj.live && (
@@ -242,9 +261,9 @@ const Projects = ({ language = 'id' }) => {
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-100 mb-1">{proj.title}</h3>
+                <h3 className="project-title text-xl font-semibold text-slate-100 mb-2">{proj.title}</h3>
                 <p className="text-xs text-slate-400 mb-3">{proj.category}</p>
-                <p className="text-sm leading-relaxed text-slate-400 line-clamp-3 mb-5">{proj.summary}</p>
+                <p className="text-base leading-relaxed text-slate-300 mb-5">{proj.summary}</p>
               </div>
 
               <div>
@@ -260,7 +279,7 @@ const Projects = ({ language = 'id' }) => {
                   <button
                     type="button"
                     onClick={() => setSelected(proj)}
-                    className="flex-1 py-1.5 px-3 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition text-center"
+                    className="flex-1 py-3 px-4 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition text-center"
                   >
                     {text.inspect}
                   </button>
@@ -269,8 +288,8 @@ const Projects = ({ language = 'id' }) => {
                       href={proj.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="py-1.5 px-3 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-medium text-emerald-400 transition flex items-center gap-1"
-                      title={text.live}
+                      className="py-3 px-4 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-medium text-emerald-400 transition flex items-center gap-1"
+                      title={text.live} aria-label={text.live+' '+proj.title}
                     >
                       <ExternalLink size={13} />
                     </a>
@@ -280,13 +299,13 @@ const Projects = ({ language = 'id' }) => {
                       href={proj.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="py-1.5 px-3 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 transition flex items-center gap-1"
-                      title={text.code}
+                      className="py-3 px-4 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 transition flex items-center gap-1"
+                      title={text.code} aria-label={text.code+' '+proj.title}
                     >
                       <Github size={13} />
                     </a>
                   ) : (
-                    <span className="py-1.5 px-3 rounded-md bg-slate-900 border border-slate-800 text-xs text-slate-600 cursor-not-allowed flex items-center gap-1">
+                    <span className="py-3 px-4 rounded-md bg-slate-900 border border-slate-800 text-xs text-slate-600 cursor-not-allowed flex items-center gap-1">
                       <Lock size={12} />
                     </span>
                   )}
@@ -331,8 +350,8 @@ const Projects = ({ language = 'id' }) => {
             onClick={() => setSelected(null)}
           >
             <div
-              role="dialog" aria-modal="true" aria-label={selected.title}
-              className="w-full max-w-xl rounded-xl border border-slate-700 bg-dark-900 p-6 shadow-2xl relative max-h-[88vh] overflow-y-auto"
+              ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={selected.title}
+              className="project-dialog w-full max-w-2xl rounded-xl border border-slate-700 bg-dark-900 p-6 shadow-2xl relative max-h-[88vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between pb-4 border-b border-slate-800">
