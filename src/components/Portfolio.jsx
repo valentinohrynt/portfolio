@@ -6,8 +6,6 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Pause,
-  Play,
 } from 'lucide-react';
 import Capabilities from './Capabilities';
 import Projects from './Projects';
@@ -80,7 +78,6 @@ const copy = {
 
 const Portfolio = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [heroPaused, setHeroPaused] = useState(false);
   const [language, setLanguage] = useState(() => {
     if (typeof window === 'undefined') return 'id';
     return window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'id';
@@ -272,7 +269,7 @@ const Portfolio = () => {
       <main>
         {/* Luminous opening and editorial profile */}
         <div className="opening">
-          <section id="top" className={'hero-stage' + (heroPaused ? ' hero-paused' : '')}>
+          <section id="top" className="hero-stage">
             <div className="hero-atmosphere" aria-hidden="true">
               <div className="hero-ribbon hero-ribbon-one" />
               <div className="hero-ribbon hero-ribbon-two" />
@@ -280,7 +277,6 @@ const Portfolio = () => {
               <div className="hero-stars" />
               <div className="hero-star-drift" />
             </div>
-            <button type="button" className="hero-motion-toggle" onClick={() => setHeroPaused(v => !v)} aria-label={heroPaused ? (language === 'id' ? 'Lanjutkan animasi latar' : 'Resume background animation') : (language === 'id' ? 'Jeda animasi latar' : 'Pause background animation')} title={heroPaused ? (language === 'id' ? 'Lanjutkan animasi' : 'Resume animation') : (language === 'id' ? 'Jeda animasi' : 'Pause animation')}>{heroPaused ? <Play size={17} /> : <Pause size={17} />}</button>
             <div className="hero-content">
               <div className="hero-eyebrow"><span className="status-light" /> {text.role}</div>
               <h1>{text.heroGreeting}<br /><em>{language === 'id' ? 'Membangun untuk masa depan.' : 'Building for what’s next.'}</em></h1>
