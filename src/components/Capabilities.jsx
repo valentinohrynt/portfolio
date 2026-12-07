@@ -68,11 +68,11 @@ const Capabilities = ({ language = 'id' }) => {
   const text = content[language];
 
   return (
-    <section className="py-20 border-b border-dark-800">
-      <div className="mx-auto max-w-5xl px-6">
+    <section className="portfolio-section py-20 border-b border-dark-800">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <p className="text-xs font-mono text-amber-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">{text.title}</h2>
+          <p className="text-xs font-mono text-sky-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">{text.title}</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -82,17 +82,17 @@ const Capabilities = ({ language = 'id' }) => {
               <div key={item.title} className="craft-card p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="p-2 rounded-md bg-zinc-800/80 text-amber-400 border border-zinc-700/60">
+                    <div className="p-2 rounded-md bg-slate-800/80 text-sky-400 border border-slate-700/60">
                       <Icon size={18} />
                     </div>
-                    <h3 className="text-base font-semibold text-zinc-100">{item.title}</h3>
+                    <h3 className="text-base font-semibold text-slate-100">{item.title}</h3>
                   </div>
-                  <p className="text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+                  <p className="text-sm leading-relaxed text-slate-400">{item.desc}</p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-zinc-800/80 flex flex-wrap gap-1.5 font-mono text-xs text-zinc-400">
+                <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-xs text-slate-400">
                   {item.tools.map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded bg-zinc-800/50 border border-zinc-800 text-zinc-300">
+                    <span key={t} className="px-2 py-0.5 rounded bg-slate-800/50 border border-slate-800 text-slate-300">
                       {t}
                     </span>
                   ))}

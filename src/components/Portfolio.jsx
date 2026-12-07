@@ -79,7 +79,7 @@ const Portfolio = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState(() => {
     if (typeof window === 'undefined') return 'id';
-    return window.localStorage.getItem('portfolio-language') || 'id';
+    return window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'id';
   });
 
   const text = copy[language];
@@ -94,21 +94,21 @@ const Portfolio = () => {
   }, [language]);
 
   return (
-    <div className="min-h-screen bg-dark-950 text-zinc-100 selection:bg-amber-500/20 selection:text-amber-300">
+    <div className="portfolio-shell min-h-screen bg-dark-950 text-slate-100 selection:bg-sky-500/20 selection:text-sky-300">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-dark-800 bg-dark-950/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <a href="#about" className="font-bold text-sm tracking-tight text-zinc-100 hover:text-amber-400 transition">
-            valentino.
+      <header className="site-nav sticky top-0 z-40">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a href="#top" className="brand-mark font-semibold text-sm tracking-tight text-slate-100 hover:text-sky-400 transition">
+            <span aria-hidden="true" className="brand-symbol">V</span> valentino.
           </a>
 
-          <div className="hidden md:flex items-center gap-6">
-            <nav className="flex items-center gap-6 text-sm text-zinc-400">
+          <div className="hidden lg:flex items-center gap-5">
+            <nav className="flex items-center gap-5 text-xs text-slate-300">
               {text.nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="hover:text-zinc-100 transition"
+                  className="hover:text-slate-100 transition"
                 >
                   {item.label}
                 </a>
@@ -121,8 +121,9 @@ const Portfolio = () => {
                   key={l}
                   type="button"
                   onClick={() => changeLanguage(l)}
+                  aria-pressed={language === l}
                   className={`px-2 py-0.5 rounded uppercase font-semibold transition ${
-                    language === l ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-500 hover:text-zinc-300'
+                    language === l ? 'bg-slate-800 text-slate-100' : 'text-slate-500 hover:text-slate-300'
                   }`}
                 >
                   {l}
@@ -131,15 +132,16 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <div className="flex items-center rounded-md border border-dark-800 bg-dark-900 p-0.5 font-mono text-[11px]">
               {['id', 'en'].map((l) => (
                 <button
                   key={l}
                   type="button"
                   onClick={() => changeLanguage(l)}
+                  aria-pressed={language === l}
                   className={`px-1.5 py-0.5 rounded uppercase font-semibold transition ${
-                    language === l ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-500'
+                    language === l ? 'bg-slate-800 text-slate-100' : 'text-slate-500'
                   }`}
                 >
                   {l}
@@ -149,8 +151,10 @@ const Portfolio = () => {
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="p-1.5 rounded-md border border-dark-800 bg-dark-900 text-zinc-400 hover:text-zinc-200"
-              aria-label="Toggle menu"
+              className="p-1.5 rounded-md border border-dark-800 bg-dark-900 text-slate-400 hover:text-slate-200"
+              aria-label={language === "id" ? "Buka atau tutup menu" : "Toggle menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -158,13 +162,13 @@ const Portfolio = () => {
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-dark-800 bg-dark-950 px-6 py-4 md:hidden text-sm space-y-2">
+          <nav id="mobile-navigation" className="border-t border-dark-800 bg-dark-950 px-6 py-4 lg:hidden text-sm space-y-2">
             {text.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="block text-zinc-300 hover:text-zinc-100 py-1"
+                className="block text-slate-300 hover:text-slate-100 py-1"
               >
                 {item.label}
               </a>
@@ -174,94 +178,58 @@ const Portfolio = () => {
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section className="py-16 sm:py-24 border-b border-dark-800">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 mb-4 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                  {text.role}
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100 leading-tight">
-                  {text.heroGreeting}
-                </h1>
-
-                <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
-                  {text.heroDesc}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#work"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold px-4 py-2.5 text-xs transition"
-                  >
-                    {text.viewProjects} <ArrowUpRight size={15} />
-                  </a>
-                  <a
-                    href="mailto:hariyantovalentino@gmail.com"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-850 hover:bg-zinc-800 text-zinc-200 font-medium px-4 py-2.5 text-xs transition"
-                  >
-                    <Mail size={15} /> {text.contactMe}
-                  </a>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-zinc-400 font-mono">
-                  <span>{text.location}</span>
-                  <a
-                    href="https://github.com/valentinohrynt"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1 hover:text-zinc-200 transition"
-                  >
-                    <Github size={14} /> GitHub
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/valentinohariyanto"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1 hover:text-zinc-200 transition"
-                  >
-                    <Linkedin size={14} /> LinkedIn
-                  </a>
+        {/* Luminous opening and editorial profile */}
+        <div className="opening">
+          <section id="top" className="hero-stage">
+            <div className="hero-atmosphere" aria-hidden="true">
+              <div className="hero-ribbon hero-ribbon-one" />
+              <div className="hero-ribbon hero-ribbon-two" />
+              <div className="hero-stars" />
+            </div>
+            <div className="hero-content">
+              <div className="hero-eyebrow"><span className="status-light" /> {text.role}</div>
+              <h1>{text.heroGreeting}<br /><em>{language === 'id' ? 'Membangun untuk masa depan.' : 'Building for what’s next.'}</em></h1>
+              <p className="hero-description">{text.heroDesc}</p>
+              <div className="hero-actions">
+                <a href="#work" className="button-primary">{text.viewProjects}<ArrowUpRight size={17} /></a>
+                <a href="mailto:hariyantovalentino@gmail.com" className="button-glass"><Mail size={16} />{text.contactMe}</a>
+              </div>
+              <div className="hero-socials">
+                <span>{text.location}</span>
+                <a href="https://github.com/valentinohrynt" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
+                <a href="https://www.linkedin.com/in/valentinohariyanto" target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn</a>
+              </div>
+            </div>
+            <div className="technology-strip" aria-label={language === 'id' ? 'Teknologi utama' : 'Core technologies'}>
+              {['Laravel', 'Node.js', 'React', 'PostgreSQL', 'Kotlin', 'Flutter'].map((name) => <span key={name}>{name}</span>)}
+            </div>
+          </section>
+          <section id="about" className="editorial-about">
+            <div className="editorial-inner">
+              <div className="editorial-heading">
+                <span className="section-kicker">{language === 'id' ? '01 / Tentang saya' : '01 / About me'}</span>
+                <h2>{language === 'id' ? 'Software yang' : 'Software with'} <em>{language === 'id' ? 'bermakna.' : 'purpose.'}</em></h2>
+                <div className="profile-identity">
+                  <img src={profileImage} alt="Valentino Hariyanto" loading="lazy" />
+                  <div><strong>Valentino Hariyanto</strong><span>{language === 'id' ? 'Sistem Informasi, UNEJ' : 'Information Systems, UNEJ'}</span></div>
                 </div>
               </div>
-
-              {/* Profile Card */}
-              <div className="md:justify-self-end w-full max-w-xs">
-                <div className="craft-card p-3 overflow-hidden">
-                  <img
-                    src={profileImage}
-                    alt="Valentino Hariyanto"
-                    className="aspect-square w-full rounded-md object-cover grayscale contrast-115 hover:grayscale-0 transition duration-300"
-                  />
-                  <div className="p-3 pt-3 text-xs">
-                    <div className="font-semibold text-zinc-200">Valentino Hariyanto</div>
-                    <div className="text-zinc-400 text-[11px] font-mono mt-0.5">Sistem Informasi, UNEJ</div>
-                  </div>
+              <div className="editorial-copy">
+                <h3>{text.aboutTitle}</h3>
+                <p>{text.aboutP1}</p><p>{text.aboutP2}</p><p>{text.aboutP3}</p>
+                <div className="editorial-stats">
+                  {[
+                    ['3.94 / 4.00', language === 'id' ? 'IPK' : 'GPA'],
+                    ['34', language === 'id' ? 'Sertifikat tercatat' : 'Listed certifications'],
+                    ['02', language === 'id' ? 'Sistem internal Telkom' : 'Internal Telkom systems'],
+                    ['2022–2026', language === 'id' ? 'Pendidikan S1' : 'Bachelor’s studies'],
+                  ].map(([value, label]) => <div key={label}><span className="metric-dot" /><strong>{value}</strong><span>{label}</span></div>)}
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Story / About */}
-        <section id="about" className="py-20 border-b border-dark-800">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
-              <div>
-                <p className="text-xs font-mono text-amber-400/90 tracking-wide uppercase mb-1.5">Tentang Saya</p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">{text.aboutTitle}</h2>
-              </div>
-              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-300">
-                <p>{text.aboutP1}</p>
-                <p>{text.aboutP2}</p>
-                <p>{text.aboutP3}</p>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+          <div className="opening-transition" aria-hidden="true" />
+        </div>
 
         {/* Sub-components */}
         <div id="capabilities">
@@ -273,18 +241,18 @@ const Portfolio = () => {
         <Highlights language={language} />
 
         {/* Contact Section */}
-        <section id="contact" className="py-24">
+        <section id="contact" className="contact-section py-24">
           <div className="mx-auto max-w-5xl px-6">
-            <div className="craft-card p-8 sm:p-12 text-center max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-100 mb-3">{text.contactTitle}</h2>
-              <p className="text-sm text-zinc-400 max-w-lg mx-auto mb-8 leading-relaxed">
+            <div className="contact-panel craft-card p-8 sm:p-16 text-center max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-100 mb-3">{text.contactTitle}</h2>
+              <p className="text-sm text-slate-400 max-w-lg mx-auto mb-8 leading-relaxed">
                 {text.contactDesc}
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
                 <a
                   href="mailto:hariyantovalentino@gmail.com"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold px-4 py-2.5 transition"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-4 py-2.5 transition"
                 >
                   <Mail size={14} /> {text.emailBtn}
                 </a>
@@ -292,7 +260,7 @@ const Portfolio = () => {
                   href="https://www.linkedin.com/in/valentinohariyanto"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-850 hover:bg-zinc-800 text-zinc-200 px-4 py-2.5 transition"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-dark-850 hover:bg-slate-800 text-slate-200 px-4 py-2.5 transition"
                 >
                   <Linkedin size={14} /> LinkedIn
                 </a>
@@ -300,7 +268,7 @@ const Portfolio = () => {
                   href="https://github.com/valentinohrynt"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-850 hover:bg-zinc-800 text-zinc-200 px-4 py-2.5 transition"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-dark-850 hover:bg-slate-800 text-slate-200 px-4 py-2.5 transition"
                 >
                   <Github size={14} /> GitHub
                 </a>
@@ -311,7 +279,7 @@ const Portfolio = () => {
       </main>
 
       {/* Clean minimal footer */}
-      <footer className="border-t border-dark-800 py-8 px-6 text-xs text-zinc-400 font-mono">
+      <footer className="site-footer border-t border-dark-800 py-8 px-6 text-xs text-slate-400 font-mono">
         <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>© {new Date().getFullYear()} Valentino Hariyanto</div>
           <div>{text.location}</div>
