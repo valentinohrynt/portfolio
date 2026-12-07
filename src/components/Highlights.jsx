@@ -140,26 +140,26 @@ const Highlights = ({ language = 'id' }) => {
   const text = content[language];
 
   return (
-    <section id="credentials" className="py-20 border-b border-dark-800">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="credentials" className="portfolio-section py-20 border-b border-dark-800">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <p className="text-xs font-mono text-amber-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">{text.title}</h2>
+          <p className="text-xs font-mono text-sky-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">{text.title}</h2>
         </div>
 
         <div className="grid gap-8 md:grid-cols-12 items-start">
           {/* Left Column: Certifications */}
           <div className="md:col-span-7 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <div>
-                <h3 className="text-base font-bold text-zinc-100">{text.certTitle}</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">{text.certCount}</p>
+                <h3 className="text-base font-bold text-slate-100">{text.certTitle}</h3>
+                <p className="text-xs text-slate-400 mt-0.5">{text.certCount}</p>
               </div>
               <a
                 href="https://www.linkedin.com/in/valentinohariyanto"
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs font-mono text-amber-400 hover:text-amber-300 transition flex items-center gap-1"
+                className="text-xs font-mono text-sky-400 hover:text-sky-300 transition flex items-center gap-1"
               >
                 LinkedIn <ExternalLink size={12} />
               </a>
@@ -169,24 +169,24 @@ const Highlights = ({ language = 'id' }) => {
               {text.certifications.map((c) => (
                 <div key={c.title} className="craft-card p-4 flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="text-sm font-semibold text-zinc-200">{c.title}</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">{c.issuer}</p>
-                    <p className="text-xs text-zinc-400 mt-1">{c.note}</p>
+                    <h4 className="text-sm font-semibold text-slate-200">{c.title}</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">{c.issuer}</p>
+                    <p className="text-xs text-slate-400 mt-1">{c.note}</p>
                   </div>
-                  <span className="font-mono text-xs text-zinc-400 shrink-0">{c.date}</span>
+                  <span className="font-mono text-xs text-slate-400 shrink-0">{c.date}</span>
                 </div>
               ))}
             </div>
 
             {/* Honors */}
             <div className="pt-6">
-              <h3 className="text-base font-bold text-zinc-100 mb-3 pb-2 border-b border-zinc-800">{text.honorsTitle}</h3>
+              <h3 className="text-base font-bold text-slate-100 mb-3 pb-2 border-b border-slate-800">{text.honorsTitle}</h3>
               <div className="space-y-2.5">
                 {text.honors.map((h) => (
                   <div key={h.title} className="craft-card p-4">
-                    <h4 className="text-sm font-semibold text-zinc-200">{h.title}</h4>
-                    <div className="text-xs font-mono text-amber-400/90 mt-0.5">{h.org}</div>
-                    <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{h.desc}</p>
+                    <h4 className="text-sm font-semibold text-slate-200">{h.title}</h4>
+                    <div className="text-xs font-mono text-sky-400/90 mt-0.5">{h.org}</div>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">{h.desc}</p>
                   </div>
                 ))}
               </div>
@@ -196,27 +196,27 @@ const Highlights = ({ language = 'id' }) => {
           {/* Right Column: Education & Languages */}
           <div className="md:col-span-5 space-y-4">
             <div className="craft-card p-6">
-              <span className="text-xs font-mono text-amber-400/90 uppercase tracking-wide">{text.eduTitle}</span>
-              <h4 className="text-lg font-bold text-zinc-100 mt-1">{text.degree}</h4>
-              <p className="text-sm text-zinc-300 mt-0.5">{text.univ}</p>
-              <p className="font-mono text-xs text-zinc-400 mt-1">{text.period}</p>
+              <span className="text-xs font-mono text-sky-400/90 uppercase tracking-wide">{text.eduTitle}</span>
+              <h4 className="text-lg font-bold text-slate-100 mt-1">{text.degree}</h4>
+              <p className="text-sm text-slate-300 mt-0.5">{text.univ}</p>
+              <p className="font-mono text-xs text-slate-400 mt-1">{text.period}</p>
 
-              <div className="mt-5 pt-4 border-t border-zinc-800">
-                <div className="text-2xl font-bold font-mono text-zinc-100">{text.gpa}</div>
-                <div className="text-xs text-zinc-400 mt-0.5">{text.gpaLabel}</div>
+              <div className="mt-5 pt-4 border-t border-slate-800">
+                <div className="text-2xl font-bold font-mono text-slate-100">{text.gpa}</div>
+                <div className="text-xs text-slate-400 mt-0.5">{text.gpaLabel}</div>
               </div>
             </div>
 
             <div className="craft-card p-6">
-              <span className="text-xs font-mono text-amber-400/90 uppercase tracking-wide">{text.langTitle}</span>
-              <div className="space-y-3 mt-3 text-sm text-zinc-300 divide-y divide-zinc-800/80">
+              <span className="text-xs font-mono text-sky-400/90 uppercase tracking-wide">{text.langTitle}</span>
+              <div className="space-y-3 mt-3 text-sm text-slate-300 divide-y divide-slate-800/80">
                 <div className="pt-1">
-                  <div className="font-medium text-zinc-200">Bahasa Indonesia</div>
-                  <div className="text-xs text-zinc-400">Penutur asli</div>
+                  <div className="font-medium text-slate-200">Bahasa Indonesia</div>
+                  <div className="text-xs text-slate-400">Penutur asli</div>
                 </div>
                 <div className="pt-2.5">
-                  <div className="font-medium text-zinc-200">Bahasa Inggris</div>
-                  <div className="text-xs text-zinc-400">Kemampuan kerja pasif/aktif · TOEFL 530</div>
+                  <div className="font-medium text-slate-200">Bahasa Inggris</div>
+                  <div className="text-xs text-slate-400">Kemampuan kerja pasif/aktif · TOEFL 530</div>
                 </div>
               </div>
             </div>

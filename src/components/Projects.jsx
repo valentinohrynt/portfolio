@@ -214,20 +214,27 @@ const Projects = ({ language = 'id' }) => {
   const list = baseProjects.map((p) => ({ ...p, ...p[language] }));
 
   return (
-    <section id="work" className="py-20 border-b border-dark-800">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="work" className="portfolio-section py-20 border-b border-dark-800">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <p className="text-xs font-mono text-amber-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">{text.title}</h2>
-          <p className="mt-2 text-sm text-zinc-400 max-w-xl">{text.intro}</p>
+          <p className="text-xs font-mono text-sky-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">{text.title}</h2>
+          <p className="mt-2 text-sm text-slate-400 max-w-xl">{text.intro}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {list.map((proj) => (
-            <div key={proj.title} className="craft-card p-6 flex flex-col justify-between">
+          {list.map((proj, index) => (
+            <div key={proj.title} className="project-card craft-card p-6 flex flex-col justify-between">
               <div>
+                <div className={'project-art project-art-' + (index % 3)} aria-hidden="true">
+                  <div className="project-orbit" />
+                  <div className="project-window">
+                    <div className="project-window-top"><i /><i /><i /><span>{String(index + 1).padStart(2, '0')}</span></div>
+                    <div className="project-window-body"><span>{proj.type}</span><strong>{proj.title}</strong><div className="project-window-stack">{proj.stack.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+                  </div>
+                </div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-medium text-amber-400/90">{proj.type}</span>
+                  <span className="text-xs font-medium text-sky-400/90">{proj.type}</span>
                   {proj.live && (
                     <span className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live
@@ -235,25 +242,25 @@ const Projects = ({ language = 'id' }) => {
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold text-zinc-100 mb-1">{proj.title}</h3>
-                <p className="text-xs text-zinc-400 mb-3">{proj.category}</p>
-                <p className="text-sm leading-relaxed text-zinc-400 line-clamp-3 mb-5">{proj.summary}</p>
+                <h3 className="text-lg font-bold text-slate-100 mb-1">{proj.title}</h3>
+                <p className="text-xs text-slate-400 mb-3">{proj.category}</p>
+                <p className="text-sm leading-relaxed text-slate-400 line-clamp-3 mb-5">{proj.summary}</p>
               </div>
 
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-5 font-mono text-xs">
                   {proj.stack.map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded bg-zinc-850 border border-zinc-800 text-zinc-300">
+                    <span key={s} className="px-2 py-0.5 rounded bg-dark-850 border border-slate-800 text-slate-300">
                       {s}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 pt-4 border-t border-zinc-800/80">
+                <div className="flex items-center gap-2 pt-4 border-t border-slate-800/80">
                   <button
                     type="button"
                     onClick={() => setSelected(proj)}
-                    className="flex-1 py-1.5 px-3 rounded-md bg-zinc-850 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-200 transition text-center"
+                    className="flex-1 py-1.5 px-3 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition text-center"
                   >
                     {text.inspect}
                   </button>
@@ -273,13 +280,13 @@ const Projects = ({ language = 'id' }) => {
                       href={proj.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="py-1.5 px-3 rounded-md bg-zinc-850 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-300 transition flex items-center gap-1"
+                      className="py-1.5 px-3 rounded-md bg-dark-850 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 transition flex items-center gap-1"
                       title={text.code}
                     >
                       <Github size={13} />
                     </a>
                   ) : (
-                    <span className="py-1.5 px-3 rounded-md bg-zinc-900 border border-zinc-800 text-xs text-zinc-600 cursor-not-allowed flex items-center gap-1">
+                    <span className="py-1.5 px-3 rounded-md bg-slate-900 border border-slate-800 text-xs text-slate-600 cursor-not-allowed flex items-center gap-1">
                       <Lock size={12} />
                     </span>
                   )}
@@ -293,14 +300,14 @@ const Projects = ({ language = 'id' }) => {
         <div className="mt-12 p-6 rounded-xl border border-dark-800 bg-dark-900/50">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h3 className="text-base font-bold text-zinc-100">{text.archiveTitle}</h3>
-              <p className="text-xs text-zinc-400 mt-0.5">{text.archiveIntro}</p>
+              <h3 className="text-base font-bold text-slate-100">{text.archiveTitle}</h3>
+              <p className="text-xs text-slate-400 mt-0.5">{text.archiveIntro}</p>
             </div>
             <a
               href="https://github.com/valentinohrynt"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-zinc-100 transition py-1.5 px-3 rounded-md border border-zinc-700 bg-zinc-850"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-slate-100 transition py-1.5 px-3 rounded-md border border-slate-700 bg-dark-850"
             >
               <Github size={14} /> {text.githubBtn}
             </a>
@@ -309,8 +316,8 @@ const Projects = ({ language = 'id' }) => {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {otherWorks.map((item) => (
               <div key={item.name} className="p-3 rounded-lg border border-dark-800 bg-dark-950/60">
-                <h4 className="text-xs font-semibold text-zinc-200">{item.name}</h4>
-                <p className="text-[11px] text-zinc-400 mt-0.5 leading-normal">{item.desc}</p>
+                <h4 className="text-xs font-semibold text-slate-200">{item.name}</h4>
+                <p className="text-[11px] text-slate-400 mt-0.5 leading-normal">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -319,23 +326,26 @@ const Projects = ({ language = 'id' }) => {
         {/* Modal */}
         {selected && (
           <div
+            role="presentation"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
             onClick={() => setSelected(null)}
           >
             <div
-              className="w-full max-w-xl rounded-xl border border-zinc-700 bg-dark-900 p-6 shadow-2xl relative max-h-[88vh] overflow-y-auto"
+              role="dialog" aria-modal="true" aria-label={selected.title}
+              className="w-full max-w-xl rounded-xl border border-slate-700 bg-dark-900 p-6 shadow-2xl relative max-h-[88vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between pb-4 border-b border-zinc-800">
+              <div className="flex items-start justify-between pb-4 border-b border-slate-800">
                 <div>
-                  <span className="text-xs text-amber-400 font-medium">{selected.type}</span>
-                  <h3 className="text-xl font-bold text-zinc-100 mt-0.5">{selected.title}</h3>
-                  <p className="text-xs text-zinc-400">{selected.category}</p>
+                  <span className="text-xs text-sky-400 font-medium">{selected.type}</span>
+                  <h3 className="text-xl font-bold text-slate-100 mt-0.5">{selected.title}</h3>
+                  <p className="text-xs text-slate-400">{selected.category}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="p-1 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                  aria-label={text.close}
+                  className="p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
                 >
                   <X size={18} />
                 </button>
@@ -343,21 +353,21 @@ const Projects = ({ language = 'id' }) => {
 
               <div className="py-5 space-y-5 text-sm">
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">{text.modalSummary}</h4>
-                  <p className="leading-relaxed text-zinc-300">{selected.summary}</p>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{text.modalSummary}</h4>
+                  <p className="leading-relaxed text-slate-300">{selected.summary}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">{text.modalInvolvement}</h4>
-                  <p className="leading-relaxed text-zinc-300 p-3 rounded-md bg-dark-950/80 border border-zinc-800">{selected.involvement}</p>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{text.modalInvolvement}</h4>
+                  <p className="leading-relaxed text-slate-300 p-3 rounded-md bg-dark-950/80 border border-slate-800">{selected.involvement}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">{text.modalHighlights}</h4>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{text.modalHighlights}</h4>
                   <ul className="space-y-1.5">
                     {selected.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2 text-zinc-300 text-xs sm:text-sm">
-                        <span className="text-amber-400 mt-0.5">•</span>
+                      <li key={i} className="flex items-start gap-2 text-slate-300 text-xs sm:text-sm">
+                        <span className="text-sky-400 mt-0.5">•</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -365,10 +375,10 @@ const Projects = ({ language = 'id' }) => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">{text.modalStack}</h4>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">{text.modalStack}</h4>
                   <div className="flex flex-wrap gap-1.5 font-mono text-xs">
                     {selected.stack.map((t) => (
-                      <span key={t} className="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300">
+                      <span key={t} className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">
                         {t}
                       </span>
                     ))}
@@ -376,7 +386,7 @@ const Projects = ({ language = 'id' }) => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-zinc-800">
+              <div className="flex items-center justify-between pt-4 border-t border-slate-800">
                 <div className="flex items-center gap-2">
                   {selected.live && (
                     <a
@@ -393,7 +403,7 @@ const Projects = ({ language = 'id' }) => {
                       href={selected.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition inline-flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition inline-flex items-center gap-1"
                     >
                       <Github size={13} /> {text.code}
                     </a>
@@ -402,7 +412,7 @@ const Projects = ({ language = 'id' }) => {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="text-xs text-zinc-400 hover:text-zinc-200 px-3 py-1.5"
+                  className="text-xs text-slate-400 hover:text-slate-200 px-3 py-1.5"
                 >
                   {text.close}
                 </button>

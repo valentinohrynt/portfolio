@@ -95,44 +95,44 @@ const Experience = ({ language = 'id' }) => {
   const intern = text.internship;
 
   return (
-    <section id="experience" className="py-20 border-b border-dark-800">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="experience" className="portfolio-section py-20 border-b border-dark-800">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <p className="text-xs font-mono text-amber-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">{text.title}</h2>
+          <p className="text-xs font-mono text-sky-400/90 tracking-wide uppercase mb-1.5">{text.label}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">{text.title}</h2>
         </div>
 
         {/* Telkom Internship */}
         <div className="craft-card p-6 sm:p-8 mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-5 border-b border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-5 border-b border-slate-800">
             <div>
-              <span className="text-xs font-mono text-amber-400/90 uppercase tracking-wide">Magang Industri</span>
-              <h3 className="text-xl font-bold text-zinc-100 mt-0.5">{intern.role}</h3>
-              <p className="text-sm text-zinc-300 font-medium mt-0.5">{intern.company}</p>
+              <span className="text-xs font-mono text-sky-400/90 uppercase tracking-wide">Magang Industri</span>
+              <h3 className="text-xl font-bold text-slate-100 mt-0.5">{intern.role}</h3>
+              <p className="text-sm text-slate-300 font-medium mt-0.5">{intern.company}</p>
             </div>
-            <div className="flex flex-col sm:items-end text-xs font-mono text-zinc-400 gap-1 mt-1 sm:mt-0">
+            <div className="flex flex-col sm:items-end text-xs font-mono text-slate-400 gap-1 mt-1 sm:mt-0">
               <span className="flex items-center gap-1.5">
-                <Calendar size={13} className="text-zinc-500" /> {intern.period}
+                <Calendar size={13} className="text-slate-500" /> {intern.period}
               </span>
               <span className="flex items-center gap-1.5">
-                <MapPin size={13} className="text-zinc-500" /> {intern.location}
+                <MapPin size={13} className="text-slate-500" /> {intern.location}
               </span>
             </div>
           </div>
 
           <div className="py-5 space-y-2.5">
             {intern.points.map((pt, i) => (
-              <div key={i} className="flex items-start gap-2.5 text-sm text-zinc-300 leading-relaxed">
-                <span className="text-amber-400 mt-0.5 text-xs font-mono">→</span>
+              <div key={i} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
+                <span className="text-sky-400 mt-0.5 text-xs font-mono">→</span>
                 <span>{pt}</span>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <span className="text-zinc-400 mr-1 text-xs">Stack:</span>
+          <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center gap-1.5 font-mono text-xs">
+            <span className="text-slate-400 mr-1 text-xs">Stack:</span>
             {intern.tools.map((t) => (
-              <span key={t} className="px-2 py-0.5 rounded bg-zinc-850 border border-zinc-800 text-zinc-300">
+              <span key={t} className="px-2 py-0.5 rounded bg-dark-850 border border-slate-800 text-slate-300">
                 {t}
               </span>
             ))}
@@ -141,21 +141,21 @@ const Experience = ({ language = 'id' }) => {
 
         {/* Programs */}
         <div className="mb-8">
-          <h3 className="text-sm font-mono text-zinc-400 uppercase tracking-wider mb-4">{text.programsTitle}</h3>
+          <h3 className="text-sm font-mono text-slate-400 uppercase tracking-wider mb-4">{text.programsTitle}</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {text.programs.map((p) => (
               <div key={p.name} className="craft-card p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                     <span>{p.organizer}</span>
                     <span>{p.period}</span>
                   </div>
-                  <h4 className="text-base font-bold text-zinc-100 mb-2">{p.name}</h4>
-                  <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">{p.desc}</p>
+                  <h4 className="text-base font-bold text-slate-100 mb-2">{p.name}</h4>
+                  <p className="text-xs sm:text-sm leading-relaxed text-slate-400">{p.desc}</p>
                 </div>
-                <div className="mt-5 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5 font-mono text-xs text-zinc-400">
+                <div className="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-xs text-slate-400">
                   {p.tags.map((tag) => (
-                    <span key={tag} className="px-2 py-0.5 rounded bg-zinc-850 border border-zinc-800 text-zinc-300">
+                    <span key={tag} className="px-2 py-0.5 rounded bg-dark-850 border border-slate-800 text-slate-300">
                       {tag}
                     </span>
                   ))}
@@ -167,17 +167,17 @@ const Experience = ({ language = 'id' }) => {
 
         {/* Organization */}
         <div className="craft-card p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4 pb-3 border-b border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4 pb-3 border-b border-slate-800">
             <div>
-              <span className="text-xs font-mono text-zinc-400 uppercase tracking-wide">{text.orgTitle}</span>
-              <h4 className="text-base font-bold text-zinc-100 mt-0.5">{text.orgRole} · {text.orgName}</h4>
+              <span className="text-xs font-mono text-slate-400 uppercase tracking-wide">{text.orgTitle}</span>
+              <h4 className="text-base font-bold text-slate-100 mt-0.5">{text.orgRole} · {text.orgName}</h4>
             </div>
-            <span className="text-xs font-mono text-zinc-400">{text.orgPeriod}</span>
+            <span className="text-xs font-mono text-slate-400">{text.orgPeriod}</span>
           </div>
           <div className="space-y-2">
             {text.orgPoints.map((pt, i) => (
-              <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                <span className="text-zinc-500 mt-0.5">•</span>
+              <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                <span className="text-slate-500 mt-0.5">•</span>
                 <span>{pt}</span>
               </div>
             ))}
