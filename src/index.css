@@ -50,3 +50,14 @@
 .tech-group .technology-item{font-size:14px}
 @media(max-width:600px){.tech-strip .technology-list--hero{justify-content:center;gap:15px 20px}.technology-list--hero .technology-item{font-size:15px}.technology-list--hero .technology-logo{width:23px;height:23px;font-size:23px}.technology-list--compact{gap:8px 11px}.tech-group .technology-list{gap:12px 16px}}
 @media(prefers-reduced-motion:reduce){.technology-item:hover .technology-logo{transform:none}}
+
+/* Seamless technology ticker. Each identical group includes its trailing gap,
+   so translating exactly half the track width never produces a visible jump. */
+.tech-strip.tech-marquee{display:block;overflow:hidden;padding:20px 0;position:relative;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.tech-marquee-track{display:flex;width:max-content;max-width:none;animation:tech-ticker 28s linear infinite;will-change:transform}
+.tech-marquee-group{flex:none;display:flex;padding-inline-end:clamp(30px,5vw,64px)}
+.tech-strip .tech-marquee-group .technology-list--hero{width:max-content;max-width:none;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(30px,5vw,64px)}
+.tech-marquee .technology-item{flex:none;white-space:nowrap}
+.tech-marquee:hover .tech-marquee-track,.tech-marquee:focus-within .tech-marquee-track{animation-play-state:paused}
+@keyframes tech-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tech-strip.tech-marquee{mask-image:none;overflow-x:auto;scrollbar-width:thin}.tech-marquee-track{animation:none!important;transform:none;will-change:auto}.tech-marquee-group[aria-hidden=true]{display:none}}
