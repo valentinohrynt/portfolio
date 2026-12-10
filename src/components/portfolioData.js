@@ -2,7 +2,7 @@
 // proof that every current feature works. Do not add unreleased/draft/alpha projects.
 const github = 'https://github.com/valentinohrynt/';
 export const projects = [
-  {name:'Kudos', kind:'gift', group:'product', ai:true, stack:['Next.js','PostgreSQL','Cloudflare'], url:'https://kudos.my.id', id:'Halaman ucapan digital yang bisa dibuat sendiri dan dikirim lewat tautan.', en:'Create a personal greeting page and share it with someone through a link.'},
+  {name:'Kudos', kind:'gift', group:'product', ai:true, stack:['Next.js','TypeScript','PostgreSQL','Drizzle ORM'], url:'https://kudos.my.id', id:'Halaman ucapan digital yang bisa dibuat sendiri dan dikirim lewat tautan.', en:'Create a personal greeting page and share it with someone through a link.'},
   {name:'ManusiaIn', kind:'text', group:'product', ai:true, stack:['Next.js','Hono','PostgreSQL'], url:'https://manusiain.web.id', id:'Alat pengolahan teks Bahasa Indonesia dengan akun, kredit, dan pembayaran.', en:'An Indonesian writing tool with user accounts, credits, and payments.'},
   {name:'Invte', kind:'invite', group:'product', ai:true, stack:['Next.js','Hono','Flutter'], url:'https://invte.web.id', id:'Undangan digital, RSVP, dan pencatatan kehadiran tamu melalui QR.', en:'Digital invitations, RSVPs, and QR-based guest check-in.'},
   {name:'Drift', kind:'ocean', group:'product', ai:true, stack:['Ionic React','Hono','TiDB'], url:'https://drift-production.hariyantovalentino.workers.dev/', release:'Android v1.0.8', id:'Tulis surat anonim, lepaskan ke laut virtual, dan temukan surat dari orang lain.', en:'Write an anonymous letter, send it out to sea, and discover letters from other people.'},
