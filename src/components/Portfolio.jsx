@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import profileImage from '../assets/images/profile.png';
 import { featured, archive } from './portfolioData';
+import { PortraitImage, usePortfolioMotion } from './PortfolioEffects';
+import previews from './projectPreviews.json';
 
 const email = 'mailto:hariyantovalentino@gmail.com';
 const github = 'https://github.com/valentinohrynt';
@@ -28,7 +30,15 @@ function Art({kind}) {
   </svg>;
 }
 function Cover({project,t,mini=false}) {
-  return <div className={'project-art art-'+project.kind+(mini?' mini-art':'')} aria-hidden="true"><span className="art-name">{project.name}</span><Art kind={project.kind}/>{!mini && <span className="art-note">{t.concept}</span>}</div>;
+  const [failed,setFailed] = useState(false);
+  const local = previews[project.kind];
+  const sources = local ? [process.env.PUBLIC_URL + '/' + local] : (project.screenshots || []);
+  const hasPreview = sources.length > 0 && !failed;
+  return <div className={'project-art art-'+project.kind+(mini?' mini-art':'')+(hasPreview?' has-preview':'')} aria-hidden="true">
+    {hasPreview ? <div className={'preview-stage'+(sources.length>1?' preview-mobile':'')} style={{'--screens':sources.length}}>
+      {sources.map((src,i)=><img key={src} src={src} alt="" loading={mini?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)} className={'preview-image preview-image-'+i}/>)}
+    </div> : <><span className="art-name">{project.name}</span><Art kind={project.kind}/>{!mini&&<span className="art-note">{t.concept}</span>}</>}
+  </div>;
 }
 function Socials(){return <div className="socials"><a href={github} aria-label="GitHub"><Github size={19}/></a><a href={linkedin} aria-label="LinkedIn"><Linkedin size={19}/></a><a href={email} aria-label="Email"><Mail size={19}/></a></div>}
 
@@ -36,24 +46,25 @@ export default function Portfolio(){
   const [lang,setLang] = useState(()=>{try{return localStorage.getItem('portfolio-language')==='en'?'en':'id'}catch{return 'id'}});
   const [open,setOpen] = useState(false);
   const t=copy[lang];
+  usePortfolioMotion();
   useEffect(()=>{document.documentElement.lang=lang;try{localStorage.setItem('portfolio-language',lang)}catch{}},[lang]);
   useEffect(()=>{if(!open)return;const close=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[open]);
   return <div className="portfolio">
     <a className="skip-link" href="#main">{t.skip}</a>
     <header className="nav-wrap"><div className="nav-inner"><a className="wordmark" href="#top">Valentino<span> H.</span></a><nav className="desktop-nav" aria-label={t.menu}>{anchors.map((a,i)=><a key={a} href={'#'+a}>{t.nav[i]}</a>)}</nav><div className="nav-controls"><div className="lang-switch">{['id','en'].map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{l.toUpperCase()}</button>)}</div><button className="menu-button" type="button" aria-label={t.menu} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(v=>!v)}>{open?<X size={21}/>:<Menu size={21}/>}</button></div></div>{open&&<nav className="mobile-nav" id="mobile-nav" aria-label={t.menu}>{anchors.map((a,i)=><a key={a} href={'#'+a} onClick={()=>setOpen(false)}>{t.nav[i]}</a>)}</nav>}</header>
     <main id="main">
-      <section id="top" className="hero"><div className="hero-inner">
-        <p className="hero-kicker">Valentino Hariyanto <span> / </span> Indonesia</p>
-        <h1>{t.greeting}<em>{t.role}</em></h1>
-        <div className="hero-body"><div className="hero-side hero-left"><span className="available"><span/>{t.availability}</span><Socials/></div><div className="portrait"><img src={profileImage} alt="Valentino Hariyanto" fetchPriority="high"/></div><div className="hero-side hero-right"><p>{t.intro}</p><a className="dark-button" href="#contact">{t.contact}<ArrowUpRight size={17}/></a></div></div>
+      <section id="top" className="hero motion-hero"><div className="hero-inner">
+        <p className="hero-kicker enter enter-kicker">Valentino Hariyanto <span> / </span> Indonesia</p>
+        <h1><span className="hero-line"><span>{t.greeting}</span></span><em className="hero-line"><span>{t.role}</span></em></h1>
+        <div className="hero-body"><div className="hero-side hero-left enter enter-left"><span className="available"><span/>{t.availability}</span><Socials/></div><div className="portrait enter enter-portrait"><PortraitImage src={profileImage} alt="Valentino Hariyanto" priority/></div><div className="hero-side hero-right enter enter-right"><p>{t.intro}</p><a className="dark-button" href="#contact">{t.contact}<ArrowUpRight size={17}/></a></div></div>
       </div></section>
       <div className="tech-strip" aria-label={t.stack}>{['Laravel','Node.js','React','MySQL','Kotlin','Flutter'].map(n=><span key={n}>{n}</span>)}</div>
-      <section className="reel wrap" aria-label={t.reel}><div className="reel-heading"><span>{t.reel}</span><a href="#work">{t.work}<ArrowDown size={16}/></a></div><div className="reel-grid">{featured.slice(0,5).map((p,i)=><a href={'#project-'+p.kind} key={p.name} className={'reel-tile reel-tile-'+i} aria-label={p.name}><Cover project={p} t={t} mini/><span className="tile-arrow"><ArrowUpRight size={18}/></span></a>)}</div><p className="reel-caption">{t.illustration}</p></section>
+      <section className="reel wrap" aria-label={t.reel}><div className="reel-heading"><span>{t.reel}</span><a href="#work">{t.work}<ArrowDown size={16}/></a></div><div className="reel-grid">{featured.slice(0,5).map((p,i)=><a href={'#project-'+p.kind} key={p.name} className={'reel-tile reel-tile-'+i} aria-label={p.name}><Cover project={p} t={t} mini/><span className="tile-arrow"><ArrowUpRight size={18}/></span></a>)}</div><p className="reel-caption">{lang==='id'?'Tangkapan layar aplikasi jika tersedia; lainnya ilustrasi konsep.':'App screenshots where available; otherwise concept artwork.'}</p></section>
       <section className="focus wrap"><span className="eyebrow">{lang==='id'?'Fokus':'My focus'}</span><h2>{t.focus}</h2><div className="disciplines">{t.disciplines.map(d=><span key={d}>{d}</span>)}</div></section>
       <section className="process wrap"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Proses':'Process'}</span><h2>{t.process}</h2></div><div className="steps">{t.steps.map(([name,desc],i)=><article key={name}><span className="step-number">0{i+1}</span><div><h3>{name}</h3><p>{desc}</p></div></article>)}</div></section>
       <section className="work wrap" id="work"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Portofolio':'Portfolio'}</span><h2>{t.selected}</h2></div><div className="work-grid">{featured.map(p=><article id={'project-'+p.kind} className="work-item" key={p.name}><a href={p.url} target="_blank" rel="noreferrer" className="cover-link" aria-label={p.name+' — '+(p.code?t.source:t.website)}><Cover project={p} t={t}/><span className="cover-arrow"><ArrowUpRight size={22}/></span></a><div className="work-meta"><span>{t[p.group]}{p.release?' / '+p.release:''}</span><span>{p.stack.join(' · ')}</span></div><div className="work-title"><h3>{p.name}</h3><a href={p.url} target="_blank" rel="noreferrer">{p.code?t.source:t.website}<ArrowUpRight size={14}/></a></div><p>{p[lang]}</p>{p.ai&&<small className="ai-note">{t.assisted}</small>}</article>)}</div>
       <div className="archive"><h3>{t.archive}</h3><p>{t.archiveNote}</p>{archive.map(p=><article key={p.name}><div><h4>{p.name}</h4><p>{p[lang]}</p></div><span>{p.stack.join(' · ')}</span><a aria-label={p.name+' — '+t.source} href={p.url} target="_blank" rel="noreferrer"><ArrowUpRight size={20}/></a></article>)}</div></section>
-      <section id="about" className="about wrap"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Profil':'Profile'}</span><h2>{t.about}</h2></div><div className="about-grid"><div><div className="about-photo"><img src={profileImage} alt="Valentino Hariyanto" loading="lazy"/></div><div className="photo-caption"><Socials/><span>Valentino Hariyanto</span></div></div><div className="about-copy"><p>{t.bio}</p><p>{t.bio2}</p><div className="about-facts"><div><strong>3.94 / 4.00</strong><span>GPA</span></div><div><strong>2022–2026</strong><span>Universitas Jember</span></div></div></div></div></section>
+      <section id="about" className="about wrap"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Profil':'Profile'}</span><h2>{t.about}</h2></div><div className="about-grid"><div><div className="about-photo"><PortraitImage src={profileImage} alt="Valentino Hariyanto"/></div><div className="photo-caption"><Socials/><span>Valentino Hariyanto</span></div></div><div className="about-copy"><p>{t.bio}</p><p>{t.bio2}</p><div className="about-facts"><div><strong>3.94 / 4.00</strong><span>GPA</span></div><div><strong>2022–2026</strong><span>Universitas Jember</span></div></div></div></div></section>
       <section id="experience" className="experience wrap"><h2>{t.experience}</h2><div className="timeline">{t.rows.map(([role,org,period,desc])=><article key={org}><div><h3>{role}</h3><span>{org}</span></div><p>{desc}</p><time>{period}</time></article>)}</div><div className="details-grid"><div><h3>{t.stack}</h3><p><strong>{t.core}</strong><br/>PHP, Laravel, JavaScript, Node.js, Express, MySQL, SQL, Kotlin, Flutter, Dart</p><p><strong>{t.additional}</strong><br/>React, Next.js, TypeScript, Hono, PostgreSQL, Python, Cloudflare Workers, Go</p></div><div><h3>{t.credentials}</h3>{t.certs.map(c=><p key={c}>{c}</p>)}<a className="text-link" href={linkedin}>{t.certLink}<ArrowUpRight size={15}/></a></div></div></section>
       <section id="contact" className="contact"><div className="wrap"><h2>{t.cta}</h2><p>{t.ctaDesc}</p><a className="dark-button" href={email}>{t.contact}<ArrowUpRight size={17}/></a></div></section>
     </main>

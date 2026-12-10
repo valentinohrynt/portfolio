@@ -14,7 +14,7 @@ The public portfolio uses a static list in `src/components/portfolioData.js`, no
 - ChiChi and GramRift are excluded: draft / pre-alpha and pending live acceptance.
 - Unverified, ongoing, forked, and client-sensitive work is not automatically listed.
 
-Product artwork is illustrative, not an app screenshot. AI-assisted projects are labeled. Internal Telkom projects are described in the experience section without exposing private code or data.
+Project cards prioritize genuine landing-page screenshots captured locally; MentalQ uses its published README screenshots. If a screenshot is unavailable or fails to load, the existing labeled concept artwork remains. AI-assisted projects are labeled. Internal Telkom projects are described in the experience section without exposing private code or data.
 
 ## Development
 
@@ -32,3 +32,17 @@ No new runtime dependencies. Responsive layout, keyboard focus, reduced-motion s
 Keep `portfolioData.js` bilingual and link only to public destinations or published products. Verify completion before adding projects; preserve accurate authorship and avoid fabricated testimonials, metrics, or screenshots.
 
 Contact: hariyantovalentino@gmail.com · [GitHub](https://github.com/valentinohrynt) · [LinkedIn](https://www.linkedin.com/in/valentinohariyanto)
+
+## Refresh landing page previews
+
+Run these commands locally (requires internet access):
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/capture-previews.py
+```
+
+The script captures only public landing pages, saves JPEG files under `public/previews/`, and updates `src/components/projectPreviews.json`. Review the captures before committing them; failed pages retain their existing preview or illustration. No external screenshot API or browser token is used.
+
+The portrait is cut out from the original studio photo using boundary-connected white-background alpha removal. Motion respects the system reduced-motion preference.
