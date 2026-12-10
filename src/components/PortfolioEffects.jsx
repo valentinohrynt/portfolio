@@ -50,7 +50,7 @@ export function usePortfolioMotion(){
     if(!root)return;
     let observer;
     if('IntersectionObserver' in window){
-      const targets=root.querySelectorAll('.reel-tile,.focus h2,.disciplines,.section-heading,.steps article,.work-item,.archive article,.about-grid,.timeline article,.details-grid,.contact .wrap,.footer-name');
+      const targets=root.querySelectorAll('.reel-tile,.focus h2,.disciplines,.section-heading,.steps article,.work-item,.archive article,.about-grid,.roadmap-card,.details-grid,.contact .wrap');
       observer=new IntersectionObserver(entries=>{
         for(const entry of entries){
           if(!entry.isIntersecting)continue;
