@@ -1,0 +1,41 @@
+import React from 'react';
+import 'devicon/devicon.min.css';
+import { Database, Terminal, FileCode, Layers, Workflow, TreeDeciduous, BarChart3, Code2 } from 'lucide-react';
+import cline from '../assets/technology/cline.svg';
+import hono from '../assets/technology/hono.svg';
+import drizzle from '../assets/technology/drizzle.svg';
+import tidb from '../assets/technology/tidb.svg';
+
+const devicons = {
+  "PHP": "php-plain",
+  "Laravel": "laravel-original",
+  "JavaScript": "javascript-plain",
+  "Node.js": "nodejs-plain",
+  "Express": "express-original",
+  "MySQL": "mysql-original",
+  "Kotlin": "kotlin-plain",
+  "Flutter": "flutter-plain",
+  "Dart": "dart-plain",
+  "Git": "git-plain",
+  "GitHub": "github-original",
+  "React": "react-original",
+  "Next.js": "nextjs-plain",
+  "TypeScript": "typescript-plain",
+  "PostgreSQL": "postgresql-plain",
+  "Python": "python-plain",
+  "Go": "go-plain",
+  "Ionic React": "ionic-original",
+  "Jetpack Compose": "jetpackcompose-plain",
+  "Android": "android-plain"
+};
+const assets = { Cline:cline, Hono:hono, 'Drizzle ORM':drizzle, TiDB:tidb };
+const symbols = { SQL:Database, Codex:Terminal, Room:Database, Blade:FileCode, 'Paging 3':Layers, 'REST API':Workflow, 'Random Forest':TreeDeciduous, CRITIC:BarChart3, VIKOR:BarChart3 };
+export function TechnologyIcon({name}){
+  if(assets[name])return <img className="technology-logo" src={assets[name]} alt="" aria-hidden="true" decoding="async"/>;
+  if(devicons[name])return <i className={'technology-logo devicon-'+devicons[name]+' colored'} aria-hidden="true"/>;
+  const Symbol=symbols[name]||Code2;
+  return <Symbol className="technology-logo technology-symbol" aria-hidden="true" strokeWidth={1.8}/>;
+}
+export function TechnologyList({names,variant='skills'}){
+  return <span className={'technology-list technology-list--'+variant}>{names.map(name=><span className="technology-item" key={name}><TechnologyIcon name={name}/><span>{name}</span></span>)}</span>;
+}
