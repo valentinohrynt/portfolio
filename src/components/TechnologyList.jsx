@@ -25,6 +25,7 @@ const devicons = {
   "Python": "python-plain",
   "Go": "go-plain",
   "Ionic React": "ionic-original",
+  "Ionic Framework": "ionic-original",
   "Jetpack Compose": "jetpackcompose-plain",
   "Android": "android-plain"
 };
