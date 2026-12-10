@@ -1,78 +1,34 @@
 # Valentino Hariyanto — Portfolio
 
-Personal portfolio for **Software Engineer / Full-Stack Developer** opportunities.
+Personal portfolio, built with React and Create React App. A light editorial layout with cyan accents, bilingual copy, and curated work.
 
-This repository is intentionally designed as a curated portfolio rather than an automated mirror of every GitHub repository. It highlights selected work, professional experience, development programs, skills, certifications, and achievements with additional context about my role in each project.
+## Project selection
 
-## Portfolio principles
+The public portfolio uses a static list in `src/components/portfolioData.js`, not a GitHub token or automatic mirror. Only previously published portfolio projects, released products, and documented completed academic work are eligible. A main branch, README, or draft release alone is not evidence of production readiness.
 
-- **Curated projects over repository volume** — selected projects are described through short case studies instead of listing every public repository.
-- **Transparent skill levels** — core skills are separated from technologies encountered through AI-assisted development.
-- **AI-assisted work is labeled** — projects built with substantial AI coding assistance are identified as such, with emphasis on the parts I owned: requirements, product decisions, integration, testing, debugging, and iteration.
-- **No client-side GitHub token** — the portfolio no longer fetches repositories with a `REACT_APP_GITHUB_TOKEN`, avoiding exposure of a personal access token in the browser bundle.
+- Existing independent products: Kudos, ManusiaIn, Invte (existing portfolio links; availability is not guaranteed).
+- Drift: published Android v1.0.8 release.
+- MentalQ: documented Bangkit team capstone.
+- StockHub and AgroSewa: existing academic portfolio projects.
+- Additional documented academic work: DESTINA, SutoriApp, Dicoding Events, Loan Default Risk Prediction.
+- ChiChi and GramRift are excluded: draft / pre-alpha and pending live acceptance.
+- Unverified, ongoing, forked, and client-sensitive work is not automatically listed.
 
-## Featured projects
+Product artwork is illustrative, not an app screenshot. AI-assisted projects are labeled. Internal Telkom projects are described in the experience section without exposing private code or data.
 
-- **ManusiaIn** — AI-powered text humanization platform with authentication, credits, AI-provider integration, and Midtrans payments. *(AI-assisted development)*
-- **Invte** — multi-tenant digital invitation and guest-management SaaS with a Flutter QR check-in companion app. *(AI-assisted development)*
-- **Kudos** — customizable digital gift/greeting SaaS with authentication, templates, QR generation, media, and testing. *(AI-assisted development)*
-- **StockHub** — inventory and supply-chain management system with Laravel and separate forecasting experiments. *(AI-assisted development)*
-- **AgroSewa** — multi-role agricultural equipment-rental system built with Laravel.
-- **MentalQ** — Kotlin/Jetpack Compose Android capstone project selected among the Top 50 Product Track teams at Bangkit Academy 2024.
+## Development
 
-## Core skills represented
-
-### Backend & Web
-PHP, Laravel, JavaScript, Node.js, Express.js, REST API, HTML, CSS, Bootstrap
-
-### Database
-MySQL, SQL, relational database design
-
-### Mobile
-Kotlin, Android, Flutter, Dart
-
-### Additional working knowledge
-Python, Flask, Pandas, basic data analysis
-
-### AI-assisted project exposure
-React, Next.js, TypeScript, Hono, Prisma, Drizzle, PostgreSQL, Cloudflare Workers, Cloudflare R2, Auth.js
-
-## Tech used by this portfolio
-
-- React 19
-- Create React App / react-scripts
-- Tailwind CSS 3
-- Lucide React
-
-The current framework is intentionally kept simple; the portfolio does not migrate frameworks merely for the sake of appearing more modern.
-
-## Local development
-
-```bash
-npm install
+```sh
+npm ci
 npm start
-```
-
-Production build:
-
-```bash
 npm run build
+npm test -- --watchAll=false
 ```
 
-## Structure
+No new runtime dependencies. Responsive layout, keyboard focus, reduced-motion support, and persistent Indonesian/English selection.
 
-```text
-src/
-  components/
-    Portfolio.jsx    # shell, hero, about, contact
-    Projects.jsx     # curated featured projects + case-study modal
-    Experience.jsx   # work experience + Bangkit/IDCamp programs
-    Skills.jsx       # core skills vs AI-assisted project exposure
-    Highlights.jsx   # certifications + achievements
-```
+## Updating content
 
-## Contact
+Keep `portfolioData.js` bilingual and link only to public destinations or published products. Verify completion before adding projects; preserve accurate authorship and avoid fabricated testimonials, metrics, or screenshots.
 
-- GitHub: [valentinohrynt](https://github.com/valentinohrynt)
-- LinkedIn: [valentinohariyanto](https://www.linkedin.com/in/valentinohariyanto)
-- Email: hariyantovalentino@gmail.com
+Contact: hariyantovalentino@gmail.com · [GitHub](https://github.com/valentinohrynt) · [LinkedIn](https://www.linkedin.com/in/valentinohariyanto)

@@ -1,382 +1,62 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Menu,
-  X,
-  ArrowUpRight,
-} from 'lucide-react';
-import Capabilities from './Capabilities';
-import Projects from './Projects';
-import Experience from './Experience';
-import Skills from './Skills';
-import Highlights from './Highlights';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import profileImage from '../assets/images/profile.png';
+import { featured, archive } from './portfolioData';
 
+const email = 'mailto:hariyantovalentino@gmail.com';
+const github = 'https://github.com/valentinohrynt';
+const linkedin = 'https://www.linkedin.com/in/valentinohariyanto';
 const copy = {
   id: {
-    nav: [
-      { label: 'Tentang', href: '#about' },
-      { label: 'Fokus', href: '#capabilities' },
-      { label: 'Proyek', href: '#work' },
-      { label: 'Pengalaman', href: '#experience' },
-      { label: 'Teknologi', href: '#skills' },
-      { label: 'Sertifikasi', href: '#credentials' },
-      { label: 'Kontak', href: '#contact' },
-    ],
-    role: 'Software Engineer · Backend & Mobile',
-    heroGreeting: 'Halo, saya Valentino.',
-    heroDesc:
-      'Saya mahasiswa Sistem Informasi Universitas Jember yang terbiasa membangun backend web, REST API, dan aplikasi mobile. Sehari-hari saya banyak berkutat dengan Laravel (PHP), Node.js, MySQL/PostgreSQL, serta Android (Kotlin & Flutter).',
-    viewProjects: 'Lihat proyek saya',
-    contactMe: 'Hubungi via email',
-    aboutTitle: 'Sedikit cerita tentang saya',
-    aboutP1:
-      'Saya suka ngulik bagaimana sistem di balik layar bekerja, mulai dari perancangan struktur tabel database, validasi input pengguna, sampai alur data yang aman antara backend dan aplikasi klien.',
-    aboutP2:
-      'Waktu magang sebagai Software Engineer di PT Telkom Indonesia, saya dipercaya membangun dua aplikasi internal operasional (TRACER & VANTAGE). Di sana saya banyak memegang rancangan database MySQL, pembuatan REST API Laravel 12, hingga integrasi tampilan web React dan model Python/Flask.',
-    aboutP3:
-      'Bagi saya, kode yang baik itu yang rapi, mudah dibaca orang lain di tim, dan menyelesaikan masalah tanpa dibuat-buat rumitnya.',
-    contactTitle: 'Tertarik ngobrol atau kerja bareng?',
-    contactDesc:
-      'Saya terbuka untuk diskusi peluang kerja, proyek freelance, atau sekadar bertukar pikiran seputar software engineering. Silakan kontak saya langsung via email atau LinkedIn.',
-    emailBtn: 'Kirim Email',
-    location: 'Jember, Jawa Timur',
+    nav:['Proyek','Tentang','Pengalaman','Kontak'], greeting:'Halo, saya Valentino.', role:'Software Engineer.', intro:'Saya membuat aplikasi web, backend, dan mobile. Paling suka mengerjakan bagian yang menghubungkan semuanya.', availability:'Terbuka untuk peluang kerja', contact:'Hubungi saya', work:'Lihat proyek', reel:'Beberapa hal yang saya buat', focus:'Saya suka mengerjakan sistem dari database sampai tampilan yang dipakai orang.', disciplines:['Backend & API','Aplikasi web','Mobile Android','Database & SQL'], process:'Cara saya bekerja', steps:[['Pahami masalah','Cari tahu kebutuhan pengguna dan alur kerja sebelum mulai menulis kode.'],['Bangun sistem','Rancang data, API, dan tampilan. Uji alur utama satu per satu.'],['Perbaiki','Periksa error, sederhanakan bagian yang rumit, dan rapikan dokumentasi.']], selected:'Proyek pilihan', archive:'Proyek lain', archiveNote:'Proyek kuliah dan latihan teknis yang terdokumentasi.', product:'Produk independen', team:'Proyek tim', study:'Proyek akademik', website:'Situs proyek', source:'Kode sumber', concept:'Ilustrasi konsep', assisted:'Dikembangkan dengan bantuan AI', about:'Sedikit tentang saya', bio:'Lulusan Sistem Informasi Universitas Jember. Saya tertarik pada backend, integrasi sistem, dan pengembangan aplikasi yang bisa dipakai sehari-hari.', bio2:'Saat magang di Telkom Indonesia, saya mengerjakan database, REST API, dan antarmuka untuk dua sistem internal. Di luar itu, saya membuat produk sendiri dan belajar dari proyek mobile serta data.', experience:'Pengalaman & pendidikan', rows:[['Software Engineer Intern','PT Telkom Indonesia','Sep–Okt 2025','TRACER: inventaris peralatan dan mutasi barang. VANTAGE: prospek IndiBiz, data ODP, dan integrasi analisis berbasis Python.'],['Mobile Development','Bangkit Academy','Sep 2024–Jan 2025','Lulus dengan Distinction. MentalQ masuk Top 50 Product Track dari 644 tim.'],['Multi-Platform App Developer','IDCamp / Dicoding','Sep 2024–Jun 2025','Menyelesaikan jalur Flutter hingga tingkat Expert.'],['S1 Sistem Informasi','Universitas Jember','2022–2026','IPK 3,94 / 4,00.'],['Staf Humas','HIMASIF','Okt 2022–Agu 2023','Koordinasi pemateri, publikasi, dan komunikasi peserta.']], credentials:'Sertifikasi', certs:['Dev Certified for Android · 2025','Multi-Platform App Developer Expert · 2025','Android Development Learning Path · 2024','Full-Stack JavaScript & Backend Development · 2024'], certLink:'Lihat sertifikasi di LinkedIn', stack:'Teknologi', core:'Sering saya gunakan', additional:'Teknologi yang saya eksplorasi melalui proyek', cta:'Ada yang ingin dibuat?', ctaDesc:'Saya terbuka untuk peluang kerja dan proyek freelance. Kirim email kalau ingin berdiskusi.', menu:'Menu navigasi', skip:'Lewati ke konten', illustration:'Ilustrasi, bukan tangkapan layar aplikasi'
   },
   en: {
-    nav: [
-      { label: 'About', href: '#about' },
-      { label: 'Capabilities', href: '#capabilities' },
-      { label: 'Projects', href: '#work' },
-      { label: 'Experience', href: '#experience' },
-      { label: 'Skills', href: '#skills' },
-      { label: 'Credentials', href: '#credentials' },
-      { label: 'Contact', href: '#contact' },
-    ],
-    role: 'Software Engineer · Backend & Mobile',
-    heroGreeting: "Hi, I'm Valentino.",
-    heroDesc:
-      "I'm an Information Systems student at the University of Jember focused on web backends, REST APIs, and mobile applications. My day-to-day work revolves around Laravel (PHP), Node.js, MySQL/PostgreSQL, and mobile development with Kotlin & Flutter.",
-    viewProjects: 'Check out my projects',
-    contactMe: 'Send an email',
-    aboutTitle: 'A little about myself',
-    aboutP1:
-      'I enjoy figuring out how things work behind the scenes — from designing database tables and handling validation to making sure data moves reliably between APIs and client apps.',
-    aboutP2:
-      'During my Software Engineer internship at PT Telkom Indonesia, I worked on two internal systems (TRACER & VANTAGE). My main responsibilities were designing MySQL schemas, building Laravel 12 REST APIs, and integrating React web interfaces along with Python/Flask predictive services.',
-    aboutP3:
-      "I value straightforward, readable code that solves the actual problem without over-complicating things.",
-    contactTitle: 'Want to connect or collaborate?',
-    contactDesc:
-      "I'm always open to discussing job opportunities, freelance work, or just chatting about software engineering. Feel free to reach out via email or LinkedIn.",
-    emailBtn: 'Send Email',
-    location: 'Jember, East Java, Indonesia',
-  },
+    nav:['Work','About','Experience','Contact'], greeting:"Hi, I’m Valentino.", role:'Software Engineer.', intro:'I build web apps, backends, and mobile apps. I like working on the parts that connect them.', availability:'Open to work', contact:'Get in touch', work:'View my work', reel:'A few things I’ve made', focus:'I like building systems from the database to the screens people actually use.', disciplines:['Backend & APIs','Web applications','Android apps','Databases & SQL'], process:'How I work', steps:[['Understand','Get familiar with the problem and the people using the software before writing code.'],['Build','Design the data, APIs, and interface. Test the main workflows one by one.'],['Refine','Look for errors, simplify complicated parts, and document what matters.']], selected:'Selected work', archive:'More projects', archiveNote:'Documented coursework and technical projects.', product:'Independent product', team:'Team project', study:'Academic project', website:'Project website', source:'Source code', concept:'Concept artwork', assisted:'Built with AI assistance', about:'A little about me', bio:'I graduated in Information Systems at the University of Jember. I’m interested in backends, system integrations, and software that fits into everyday life.', bio2:'During my internship at Telkom Indonesia, I worked on databases, REST APIs, and interfaces for two internal systems. Outside work, I build my own products and learn through mobile and data projects.', experience:'Experience & education', rows:[['Software Engineer Intern','PT Telkom Indonesia','Sep–Oct 2025','TRACER: equipment inventory and asset movements. VANTAGE: IndiBiz leads, ODP data, and Python analytics integration.'],['Mobile Development','Bangkit Academy','Sep 2024–Jan 2025','Graduated with Distinction. MentalQ placed in the Product Track Top 50 out of 644 teams.'],['Multi-Platform App Developer','IDCamp / Dicoding','Sep 2024–Jun 2025','Completed the Flutter learning path through Expert level.'],['B.Sc. Information Systems','University of Jember','2022–2026','GPA 3.94 / 4.00.'],['Public Relations Staff','HIMASIF','Oct 2022–Aug 2023','Speaker coordination, event publicity, and attendee communication.']], credentials:'Credentials', certs:['Dev Certified for Android · 2025','Multi-Platform App Developer Expert · 2025','Android Development Learning Path · 2024','Full-Stack JavaScript & Backend Development · 2024'], certLink:'View credentials on LinkedIn', stack:'Technology', core:'Tools I use regularly', additional:'Tools explored through projects', cta:'Have something in mind?', ctaDesc:'I’m open to job opportunities and freelance projects. Send me an email if you’d like to talk.', menu:'Navigation menu', skip:'Skip to content', illustration:'Illustration, not an app screenshot'
+  }
 };
+const anchors = ['work','about','experience','contact'];
 
-const Portfolio = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [language, setLanguage] = useState(() => {
-    if (typeof window === 'undefined') return 'id';
-    return window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'id';
-  });
+function Art({kind}) {
+  return <svg viewBox="0 0 320 190" fill="none" className="art-svg" aria-hidden="true">
+    {kind === 'gift' && <g stroke="currentColor" strokeWidth="1.6"><rect x="83" y="30" width="154" height="130" rx="3" transform="rotate(-8 160 95)" fill="#fffcf4"/><rect x="94" y="38" width="154" height="130" rx="3" transform="rotate(7 171 103)" fill="#f8c7cc"/><path d="M160 65 C140 43 119 72 160 106 C201 72 180 43 160 65Z" fill="#ae3a48" stroke="none"/><path d="M130 122H190M141 132H179"/><path d="M50 42v20m-10-10h20M264 132v18m-9-9h18"/></g>}
+    {kind === 'text' && <g stroke="currentColor" strokeWidth="1.5"><rect x="27" y="37" width="117" height="120" rx="4" fill="#e3e7ed"/><rect x="177" y="37" width="116" height="120" rx="4" fill="#fff"/>{[0,1,2,3,4].map(i=><g key={i}><path d={'M42 '+(60+i*17)+'h'+[72,84,64,80,54][i]}/><path d={'M192 '+(60+i*17)+'h'+[74,66,85,53,70][i]}/></g>)}<path d="M149 96h23m-8-8 8 8-8 8" strokeWidth="2.5"/></g>}
+    {kind === 'invite' && <g stroke="currentColor" strokeWidth="1.4"><rect x="88" y="20" width="144" height="149" rx="70" fill="#f9f0dd"/><path d="M103 143V85a57 57 0 0 1 114 0v58Z"/><path d="M135 79c0-12 25-12 25 6 0-18 25-18 25-6 0 12-25 26-25 26s-25-14-25-26Z" fill="#b47855" stroke="none"/><path d="M128 120h64m-51 9h38"/><path d="M60 165Q33 89 79 37M260 165q27-76-19-128"/><path d="M65 116q-36-14-22-40 27 8 22 40M255 116q36-14 22-40-27 8-22 40" fill="#d7b99b"/></g>}
+    {kind === 'ocean' && <g><path d="M0 117Q50 95 100 117T200 117T320 117V190H0Z" fill="#399cbd"/><path d="M0 143Q50 122 100 143T200 143T320 143V190H0Z" fill="#075a87"/><g transform="rotate(21 160 104)" stroke="#e4faff" strokeWidth="2"><path d="M148 35h24v25q20 14 20 32v50q0 10-10 10h-44q-10 0-10-10V92q0-18 20-32Z" fill="#80d4dc" fillOpacity=".6"/><rect x="146" y="27" width="28" height="13" rx="3" fill="#ad8156"/><rect x="143" y="85" width="34" height="48" rx="3" fill="#f4e5ba" stroke="none"/><path d="M150 96h20m-20 8h17m-17 8h20" stroke="#657a7c"/></g></g>}
+    {kind === 'mind' && <g stroke="currentColor" strokeWidth="1.5"><circle cx="160" cy="96" r="72" strokeDasharray="2 7"/><rect x="117" y="16" width="86" height="158" rx="13" fill="#fff"/><path d="M143 29h34M147 161h26"/><circle cx="160" cy="83" r="26" fill="#c7e7d7"/><path d="M148 83q12 18 24 0m-21-8v2m18-2v2M133 124h54m-54 10h39"/><path d="M25 94h37l12-19 15 42 11-23h17m86 0h17l11-18 15 37 12-19h37"/></g>}
+    {kind === 'stock' && <g stroke="currentColor" strokeWidth="1.5"><rect x="29" y="33" width="262" height="124" rx="6" fill="#fff"/><path d="M29 53h262M116 54v103M45 43h4m5 0h4m5 0h4"/>{[0,1,2].map(i=><g key={i}><rect x="45" y={65+i*27} width="25" height="20" rx="2" fill="#c9e7f4"/><path d={'M77 '+(72+i*27)+'h24m-24 7h17'}/></g>)}<path d="M132 136h142M132 70v66"/>{[27,42,34,63,48,72].map((h,i)=><rect key={i} x={145+i*20} y={136-h} width="12" height={h} fill="#78b7d8" stroke="none"/>)}</g>}
+    {kind === 'field' && <g stroke="currentColor" strokeWidth="1.5"><path d="M0 181 110 83h100l110 98M48 181l80-98m-25 98 47-98m14 98 7-98m54 98-30-98m86 98-66-98M25 160h270M50 140h220M75 120h170" opacity=".4"/><rect x="105" y="87" width="113" height="34" rx="4" fill="#a5b292"/><rect x="133" y="52" width="43" height="39" rx="3" fill="#f9f6e7"/><path d="M154 52v35m45 0V66h10"/><circle cx="133" cy="127" r="21" fill="#454c3d"/><circle cx="208" cy="127" r="15" fill="#454c3d"/><circle cx="133" cy="127" r="7" fill="#f9f6e7"/><circle cx="208" cy="127" r="5" fill="#f9f6e7"/></g>}
+  </svg>;
+}
+function Cover({project,t,mini=false}) {
+  return <div className={'project-art art-'+project.kind+(mini?' mini-art':'')} aria-hidden="true"><span className="art-name">{project.name}</span><Art kind={project.kind}/>{!mini && <span className="art-note">{t.concept}</span>}</div>;
+}
+function Socials(){return <div className="socials"><a href={github} aria-label="GitHub"><Github size={19}/></a><a href={linkedin} aria-label="LinkedIn"><Linkedin size={19}/></a><a href={email} aria-label="Email"><Mail size={19}/></a></div>}
 
-  const text = copy[language];
-
-  useEffect(() => {
-    const stage = document.getElementById('top');
-    if (!stage) return undefined;
-    let visible = true;
-    const sync = () => stage.classList.toggle('hero-offscreen', !visible || document.hidden);
-    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }) : null;
-    if (observer) observer.observe(stage);
-    document.addEventListener('visibilitychange', sync);
-    sync();
-    return () => {
-      if (observer) observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      stage.classList.remove('hero-offscreen');
-    };
-  }, []);
-
-  const changeLanguage = (nextLang) => {
-    setLanguage(nextLang);
-    window.localStorage.setItem('portfolio-language', nextLang);
-  };
-
-  useEffect(() => {
-    document.documentElement.lang = language === 'id' ? 'id' : 'en';
-  }, [language]);
-
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return undefined;
-    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const targets = document.querySelectorAll('.editorial-heading, .editorial-copy, .portfolio-section h2, .portfolio-section .craft-card, .contact-panel');
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('motion-reveal');
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: .12 });
-    targets.forEach(target => observer.observe(target));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const root = document.querySelector('.portfolio-shell');
-    if (!root) return undefined;
-    const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    let active = null, frame = 0, point = null;
-    const reset = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      if (active) {
-        active.classList.remove('pointer-active');
-        ['--mx','--my','--rx','--ry'].forEach(prop => active.style.removeProperty(prop));
-      }
-      active = null;
-      point = null;
-    };
-    const move = event => {
-      if (event.pointerType !== 'mouse' || (reduce && reduce.matches)) return;
-      const card = event.target.closest('.craft-card');
-      if (!card || !root.contains(card)) { reset(); return; }
-      if (active !== card) { reset(); active = card; }
-      point = [event.clientX,event.clientY];
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        if (!active || !point) return;
-        const rect = active.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = Math.min(1, Math.max(0,(point[0]-rect.left)/rect.width));
-        const y = Math.min(1, Math.max(0,(point[1]-rect.top)/rect.height));
-        active.style.setProperty('--mx',(x*100)+'%');
-        active.style.setProperty('--my',(y*100)+'%');
-        active.style.setProperty('--rx',((.5-y)*8)+'deg');
-        active.style.setProperty('--ry',((x-.5)*9)+'deg');
-        active.classList.add('pointer-active');
-      });
-    };
-    const out = event => {
-      if (active && (!event.relatedTarget || !active.contains(event.relatedTarget))) reset();
-    };
-    root.addEventListener('pointermove', move, { passive:true });
-    root.addEventListener('pointerout', out, { passive:true });
-    root.addEventListener('pointercancel', reset);
-    window.addEventListener('blur', reset);
-    if (reduce && reduce.addEventListener) reduce.addEventListener('change', reset);
-    return () => {
-      reset();
-      root.removeEventListener('pointermove',move);
-      root.removeEventListener('pointerout',out);
-      root.removeEventListener('pointercancel',reset);
-      window.removeEventListener('blur',reset);
-      if (reduce && reduce.removeEventListener) reduce.removeEventListener('change',reset);
-    };
-  }, []);
-
-  return (
-    <div className="portfolio-shell min-h-screen bg-dark-950 text-slate-100 selection:bg-sky-500/20 selection:text-sky-300">
-      {/* Top Navbar */}
-      <header className="site-nav sticky top-0 z-40">
-        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between px-6">
-          <a href="#top" className="brand-mark font-semibold text-sm tracking-tight text-slate-100 hover:text-sky-400 transition">
-            <span aria-hidden="true" className="brand-symbol">V</span> valentino.
-          </a>
-
-          <div className="hidden xl:flex items-center gap-5">
-            <nav className="flex items-center gap-5 text-sm text-slate-300">
-              {text.nav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="hover:text-slate-100 transition"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center rounded-md border border-dark-800 bg-dark-900 p-0.5 font-mono text-xs">
-              {['id', 'en'].map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => changeLanguage(l)}
-                  aria-pressed={language === l}
-                  className={`px-2 py-0.5 rounded uppercase font-semibold transition ${
-                    language === l ? 'bg-slate-800 text-slate-100' : 'text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 xl:hidden">
-            <div className="flex items-center rounded-md border border-dark-800 bg-dark-900 p-0.5 font-mono text-[11px]">
-              {['id', 'en'].map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => changeLanguage(l)}
-                  aria-pressed={language === l}
-                  className={`px-1.5 py-0.5 rounded uppercase font-semibold transition ${
-                    language === l ? 'bg-slate-800 text-slate-100' : 'text-slate-500'
-                  }`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              className="p-1.5 rounded-md border border-dark-800 bg-dark-900 text-slate-400 hover:text-slate-200"
-              aria-label={language === "id" ? "Buka atau tutup menu" : "Toggle menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-            >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-        </div>
-
-        {menuOpen && (
-          <nav id="mobile-navigation" className="border-t border-dark-800 bg-dark-950 px-6 py-4 xl:hidden text-sm space-y-2">
-            {text.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="block text-slate-300 hover:text-slate-100 py-1"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
-
-      <main>
-        {/* Luminous opening and editorial profile */}
-        <div className="opening">
-          <section id="top" className="hero-stage">
-            <div className="hero-atmosphere" aria-hidden="true">
-              <div className="hero-ribbon hero-ribbon-one" />
-              <div className="hero-ribbon hero-ribbon-two" />
-              <div className="hero-ambient-light" />
-              <div className="hero-stars" />
-              <div className="hero-star-drift" />
-            </div>
-            <div className="hero-content">
-              <div className="hero-eyebrow"><span className="status-light" /> {text.role}</div>
-              <h1>{text.heroGreeting}<br /><em>{language === 'id' ? 'Membangun untuk masa depan.' : 'Building for what’s next.'}</em></h1>
-              <p className="hero-description">{text.heroDesc}</p>
-              <div className="hero-actions">
-                <a href="#work" className="button-primary">{text.viewProjects}<ArrowUpRight size={17} /></a>
-                <a href="mailto:hariyantovalentino@gmail.com" className="button-glass"><Mail size={16} />{text.contactMe}</a>
-              </div>
-              <div className="hero-socials">
-                <span>{text.location}</span>
-                <a href="https://github.com/valentinohrynt" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
-                <a href="https://www.linkedin.com/in/valentinohariyanto" target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn</a>
-              </div>
-            </div>
-            <div className="technology-strip" aria-label={language === 'id' ? 'Teknologi utama' : 'Core technologies'}>
-              {['Laravel', 'Node.js', 'React', 'PostgreSQL', 'Kotlin', 'Flutter'].map((name) => <span key={name}>{name}</span>)}
-            </div>
-          </section>
-          <section id="about" className="editorial-about">
-            <div className="editorial-inner">
-              <div className="editorial-heading">
-                <span className="section-kicker">{language === 'id' ? '01 / Tentang saya' : '01 / About me'}</span>
-                <h2>{language === 'id' ? 'Software yang' : 'Software with'} <em>{language === 'id' ? 'bermakna.' : 'purpose.'}</em></h2>
-                <div className="profile-identity">
-                  <img src={profileImage} alt="Valentino Hariyanto" loading="lazy" />
-                  <div><strong>Valentino Hariyanto</strong><span>{language === 'id' ? 'Sistem Informasi, UNEJ' : 'Information Systems, UNEJ'}</span></div>
-                </div>
-              </div>
-              <div className="editorial-copy">
-                <h3>{text.aboutTitle}</h3>
-                <p>{text.aboutP1}</p><p>{text.aboutP2}</p><p>{text.aboutP3}</p>
-                <div className="editorial-stats">
-                  {[
-                    ['3.94 / 4.00', language === 'id' ? 'IPK' : 'GPA'],
-                    ['34', language === 'id' ? 'Sertifikat tercatat' : 'Listed certifications'],
-                    ['02', language === 'id' ? 'Sistem internal Telkom' : 'Internal Telkom systems'],
-                    ['2022–2026', language === 'id' ? 'Pendidikan S1' : 'Bachelor’s studies'],
-                  ].map(([value, label]) => <div key={label}><span className="metric-dot" /><strong>{value}</strong><span>{label}</span></div>)}
-                </div>
-              </div>
-            </div>
-          </section>
-          <div className="opening-transition" aria-hidden="true" />
-        </div>
-
-        {/* Sub-components */}
-        <div id="capabilities">
-          <Capabilities language={language} />
-        </div>
-        <Projects language={language} />
-        <Experience language={language} />
-        <Skills language={language} />
-        <Highlights language={language} />
-
-        {/* Contact Section */}
-        <section id="contact" className="contact-section py-24">
-          <div className="mx-auto max-w-5xl px-6">
-            <div className="contact-panel craft-card p-8 sm:p-16 text-center max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-100 mb-3">{text.contactTitle}</h2>
-              <p className="text-sm text-slate-400 max-w-lg mx-auto mb-8 leading-relaxed">
-                {text.contactDesc}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
-                <a
-                  href="mailto:hariyantovalentino@gmail.com"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-4 py-2.5 transition"
-                >
-                  <Mail size={14} /> {text.emailBtn}
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/valentinohariyanto"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-dark-850 hover:bg-slate-800 text-slate-200 px-4 py-2.5 transition"
-                >
-                  <Linkedin size={14} /> LinkedIn
-                </a>
-                <a
-                  href="https://github.com/valentinohrynt"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-dark-850 hover:bg-slate-800 text-slate-200 px-4 py-2.5 transition"
-                >
-                  <Github size={14} /> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Clean minimal footer */}
-      <footer className="site-footer border-t border-dark-800 py-8 px-6 text-xs text-slate-400 font-mono">
-        <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div>© {new Date().getFullYear()} Valentino Hariyanto</div>
-          <div>{text.location}</div>
-        </div>
-      </footer>
-    </div>
-  );
-};
-
-export default Portfolio;
+export default function Portfolio(){
+  const [lang,setLang] = useState(()=>{try{return localStorage.getItem('portfolio-language')==='en'?'en':'id'}catch{return 'id'}});
+  const [open,setOpen] = useState(false);
+  const t=copy[lang];
+  useEffect(()=>{document.documentElement.lang=lang;try{localStorage.setItem('portfolio-language',lang)}catch{}},[lang]);
+  useEffect(()=>{if(!open)return;const close=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[open]);
+  return <div className="portfolio">
+    <a className="skip-link" href="#main">{t.skip}</a>
+    <header className="nav-wrap"><div className="nav-inner"><a className="wordmark" href="#top">Valentino<span> H.</span></a><nav className="desktop-nav" aria-label={t.menu}>{anchors.map((a,i)=><a key={a} href={'#'+a}>{t.nav[i]}</a>)}</nav><div className="nav-controls"><div className="lang-switch">{['id','en'].map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{l.toUpperCase()}</button>)}</div><button className="menu-button" type="button" aria-label={t.menu} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(v=>!v)}>{open?<X size={21}/>:<Menu size={21}/>}</button></div></div>{open&&<nav className="mobile-nav" id="mobile-nav" aria-label={t.menu}>{anchors.map((a,i)=><a key={a} href={'#'+a} onClick={()=>setOpen(false)}>{t.nav[i]}</a>)}</nav>}</header>
+    <main id="main">
+      <section id="top" className="hero"><div className="hero-inner">
+        <p className="hero-kicker">Valentino Hariyanto <span> / </span> Indonesia</p>
+        <h1>{t.greeting}<em>{t.role}</em></h1>
+        <div className="hero-body"><div className="hero-side hero-left"><span className="available"><span/>{t.availability}</span><Socials/></div><div className="portrait"><img src={profileImage} alt="Valentino Hariyanto" fetchPriority="high"/></div><div className="hero-side hero-right"><p>{t.intro}</p><a className="dark-button" href="#contact">{t.contact}<ArrowUpRight size={17}/></a></div></div>
+      </div></section>
+      <div className="tech-strip" aria-label={t.stack}>{['Laravel','Node.js','React','MySQL','Kotlin','Flutter'].map(n=><span key={n}>{n}</span>)}</div>
+      <section className="reel wrap" aria-label={t.reel}><div className="reel-heading"><span>{t.reel}</span><a href="#work">{t.work}<ArrowDown size={16}/></a></div><div className="reel-grid">{featured.slice(0,5).map((p,i)=><a href={'#project-'+p.kind} key={p.name} className={'reel-tile reel-tile-'+i} aria-label={p.name}><Cover project={p} t={t} mini/><span className="tile-arrow"><ArrowUpRight size={18}/></span></a>)}</div><p className="reel-caption">{t.illustration}</p></section>
+      <section className="focus wrap"><span className="eyebrow">{lang==='id'?'Fokus':'My focus'}</span><h2>{t.focus}</h2><div className="disciplines">{t.disciplines.map(d=><span key={d}>{d}</span>)}</div></section>
+      <section className="process wrap"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Proses':'Process'}</span><h2>{t.process}</h2></div><div className="steps">{t.steps.map(([name,desc],i)=><article key={name}><span className="step-number">0{i+1}</span><div><h3>{name}</h3><p>{desc}</p></div></article>)}</div></section>
+      <section className="work wrap" id="work"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Portofolio':'Portfolio'}</span><h2>{t.selected}</h2></div><div className="work-grid">{featured.map(p=><article id={'project-'+p.kind} className="work-item" key={p.name}><a href={p.url} target="_blank" rel="noreferrer" className="cover-link" aria-label={p.name+' — '+(p.code?t.source:t.website)}><Cover project={p} t={t}/><span className="cover-arrow"><ArrowUpRight size={22}/></span></a><div className="work-meta"><span>{t[p.group]}{p.release?' / '+p.release:''}</span><span>{p.stack.join(' · ')}</span></div><div className="work-title"><h3>{p.name}</h3><a href={p.url} target="_blank" rel="noreferrer">{p.code?t.source:t.website}<ArrowUpRight size={14}/></a></div><p>{p[lang]}</p>{p.ai&&<small className="ai-note">{t.assisted}</small>}</article>)}</div>
+      <div className="archive"><h3>{t.archive}</h3><p>{t.archiveNote}</p>{archive.map(p=><article key={p.name}><div><h4>{p.name}</h4><p>{p[lang]}</p></div><span>{p.stack.join(' · ')}</span><a aria-label={p.name+' — '+t.source} href={p.url} target="_blank" rel="noreferrer"><ArrowUpRight size={20}/></a></article>)}</div></section>
+      <section id="about" className="about wrap"><div className="section-heading"><span className="eyebrow">{lang==='id'?'Profil':'Profile'}</span><h2>{t.about}</h2></div><div className="about-grid"><div><div className="about-photo"><img src={profileImage} alt="Valentino Hariyanto" loading="lazy"/></div><div className="photo-caption"><Socials/><span>Valentino Hariyanto</span></div></div><div className="about-copy"><p>{t.bio}</p><p>{t.bio2}</p><div className="about-facts"><div><strong>3.94 / 4.00</strong><span>GPA</span></div><div><strong>2022–2026</strong><span>Universitas Jember</span></div></div></div></div></section>
+      <section id="experience" className="experience wrap"><h2>{t.experience}</h2><div className="timeline">{t.rows.map(([role,org,period,desc])=><article key={org}><div><h3>{role}</h3><span>{org}</span></div><p>{desc}</p><time>{period}</time></article>)}</div><div className="details-grid"><div><h3>{t.stack}</h3><p><strong>{t.core}</strong><br/>PHP, Laravel, JavaScript, Node.js, Express, MySQL, SQL, Kotlin, Flutter, Dart</p><p><strong>{t.additional}</strong><br/>React, Next.js, TypeScript, Hono, PostgreSQL, Python, Cloudflare Workers, Go</p></div><div><h3>{t.credentials}</h3>{t.certs.map(c=><p key={c}>{c}</p>)}<a className="text-link" href={linkedin}>{t.certLink}<ArrowUpRight size={15}/></a></div></div></section>
+      <section id="contact" className="contact"><div className="wrap"><h2>{t.cta}</h2><p>{t.ctaDesc}</p><a className="dark-button" href={email}>{t.contact}<ArrowUpRight size={17}/></a></div></section>
+    </main>
+    <footer className="footer wrap"><div className="footer-top"><nav aria-label={t.menu}>{anchors.map((a,i)=><a key={a} href={'#'+a}>{t.nav[i]}</a>)}</nav><span>© {new Date().getFullYear()} Valentino Hariyanto</span><Socials/></div><a className="footer-name" href="#top">Valentino H.</a></footer>
+  </div>;
+}
