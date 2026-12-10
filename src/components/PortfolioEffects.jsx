@@ -1,4 +1,5 @@
 import React, {useEffect,useState} from 'react';
+import { removeStudioBackground } from './portraitMask';
 
 // Remove only near-neutral white pixels connected to the photograph's outer
 // boundary. Preserve the original face, clothing and interior highlights.
@@ -16,38 +17,12 @@ function cutout(src) {
         const scale=Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));
         canvas.width=Math.round(img.naturalWidth*scale);
         canvas.height=Math.round(img.naturalHeight*scale);
-        const w=canvas.width,h=canvas.height,n=w*h;
+        const w=canvas.width,h=canvas.height;
         const ctx=canvas.getContext('2d',{willReadFrequently:true});
         if(!ctx)throw Error('Canvas unavailable');
         ctx.drawImage(img,0,0,w,h);
-        const frame=ctx.getImageData(0,0,w,h),d=frame.data;
-        const seen=new Uint8Array(n),queue=new Int32Array(n);
-        let head=0,tail=0;
-        const visit=i=>{
-          if(seen[i])return;
-          const j=i*4,r=d[j],g=d[j+1],b=d[j+2];
-          const lo=Math.min(r,g,b),hi=Math.max(r,g,b);
-          if(lo<225||hi-lo>25)return;
-          seen[i]=1;queue[tail++]=i;
-        };
-        for(let x=0;x<w;x++){visit(x);visit((h-1)*w+x)}
-        for(let y=0;y<h;y++){visit(y*w);visit(y*w+w-1)}
-        while(head<tail){
-          const i=queue[head++],x=i%w,y=(i/w)|0;
-          if(x>0)visit(i-1);
-          if(x<w-1)visit(i+1);
-          if(y>0)visit(i-w);
-          if(y<h-1)visit(i+w);
-        }
-        // Slight feather on boundary pixels; do not key out white in the face.
-        for(let i=0;i<n;i++){
-          if(seen[i]){d[i*4+3]=0;continue}
-          const x=i%w,y=(i/w)|0;
-          if((x>0&&seen[i-1])||(x<w-1&&seen[i+1])||(y>0&&seen[i-w])||(y<h-1&&seen[i+w])){
-            const j=i*4,lo=Math.min(d[j],d[j+1],d[j+2]),hi=Math.max(d[j],d[j+1],d[j+2]);
-            if(hi-lo<35&&lo>150)d[j+3]=Math.round(255*Math.max(.12,Math.min(1,(235-lo)/85)));
-          }
-        }
+        const frame=ctx.getImageData(0,0,w,h);
+        removeStudioBackground(frame.data,w,h);
         ctx.putImageData(frame,0,0);
         resolve(canvas.toDataURL('image/png'));
       }catch(e){reject(e)}

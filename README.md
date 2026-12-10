@@ -45,4 +45,4 @@ python scripts/capture-previews.py
 
 The script captures only public landing pages, saves JPEG files under `public/previews/`, and updates `src/components/projectPreviews.json`. Review the captures before committing them; failed pages retain their existing preview or illustration. No external screenshot API or browser token is used.
 
-The portrait is cut out from the original studio photo using boundary-connected white-background alpha removal. Motion respects the system reduced-motion preference.
+The portrait is cut out from the original studio photo using conservative boundary-connected neutral-white alpha removal, with a protected face region. Skin and clothing highlights are not feathered into transparency. Motion respects the system reduced-motion preference.
