@@ -1,10 +1,16 @@
 import React from 'react';
 import 'devicon/devicon.min.css';
-import { Database, Terminal, FileCode, Layers, Workflow, TreeDeciduous, BarChart3, Code2, Server, Image, Bot, MessageSquare } from 'lucide-react';
+import { Database, FileCode, Layers, Workflow, TreeDeciduous, BarChart3, Code2, MessageSquare } from 'lucide-react';
 import cline from '../assets/technology/cline.svg';
 import hono from '../assets/technology/hono.svg';
 import drizzle from '../assets/technology/drizzle.svg';
 import tidb from '../assets/technology/tidb.svg';
+import casaos from '../assets/technology/casaos.svg';
+import immich from '../assets/technology/immich.svg';
+import cloudflare from '../assets/technology/cloudflare.svg';
+import codex from '../assets/technology/codex.svg';
+import antigravity from '../assets/technology/antigravity.svg';
+import gemini from '../assets/technology/gemini.svg';
 
 const devicons = {
   "PHP": "php-plain",
@@ -33,8 +39,8 @@ const devicons = {
   "Docker": "docker-plain",
   "GitHub Actions": "githubactions-plain"
 };
-const assets = { Cline:cline, Hono:hono, 'Drizzle ORM':drizzle, TiDB:tidb };
-const symbols = { SQL:Database, Codex:Terminal, Antigravity:Bot, CasaOS:Server, Immich:Image, 'Prompt Engineering':MessageSquare, 'Sentiment Analysis':BarChart3, Room:Database, Blade:FileCode, 'Paging 3':Layers, 'REST API':Workflow, 'Random Forest':TreeDeciduous, CRITIC:BarChart3, VIKOR:BarChart3 };
+const assets = { Cline:cline, Hono:hono, 'Drizzle ORM':drizzle, TiDB:tidb, CasaOS:casaos, Immich:immich, Cloudflare:cloudflare, Codex:codex, Antigravity:antigravity, Gemini:gemini };
+const symbols = { SQL:Database, 'Prompt Engineering':MessageSquare, 'Sentiment Analysis':BarChart3, Room:Database, Blade:FileCode, 'Paging 3':Layers, 'REST API':Workflow, 'Random Forest':TreeDeciduous, CRITIC:BarChart3, VIKOR:BarChart3 };
 export function TechnologyIcon({name}){
   if(assets[name])return <img className="technology-logo" src={assets[name]} alt="" aria-hidden="true" decoding="async"/>;
   if(devicons[name])return <i className={'technology-logo devicon-'+devicons[name]+' colored'} aria-hidden="true"/>;
