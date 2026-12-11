@@ -1,6 +1,6 @@
 import React from 'react';
 import 'devicon/devicon.min.css';
-import { Database, Terminal, FileCode, Layers, Workflow, TreeDeciduous, BarChart3, Code2 } from 'lucide-react';
+import { Database, Terminal, FileCode, Layers, Workflow, TreeDeciduous, BarChart3, Code2, Server, Image, Bot, MessageSquare } from 'lucide-react';
 import cline from '../assets/technology/cline.svg';
 import hono from '../assets/technology/hono.svg';
 import drizzle from '../assets/technology/drizzle.svg';
@@ -27,10 +27,14 @@ const devicons = {
   "Ionic React": "ionic-original",
   "Ionic Framework": "ionic-original",
   "Jetpack Compose": "jetpackcompose-plain",
-  "Android": "android-plain"
+  "Android": "android-plain",
+  "Linux": "linux-plain",
+  "Windows Server": "windows8-original",
+  "Docker": "docker-plain",
+  "GitHub Actions": "githubactions-plain"
 };
 const assets = { Cline:cline, Hono:hono, 'Drizzle ORM':drizzle, TiDB:tidb };
-const symbols = { SQL:Database, Codex:Terminal, Room:Database, Blade:FileCode, 'Paging 3':Layers, 'REST API':Workflow, 'Random Forest':TreeDeciduous, CRITIC:BarChart3, VIKOR:BarChart3 };
+const symbols = { SQL:Database, Codex:Terminal, Antigravity:Bot, CasaOS:Server, Immich:Image, 'Prompt Engineering':MessageSquare, 'Sentiment Analysis':BarChart3, Room:Database, Blade:FileCode, 'Paging 3':Layers, 'REST API':Workflow, 'Random Forest':TreeDeciduous, CRITIC:BarChart3, VIKOR:BarChart3 };
 export function TechnologyIcon({name}){
   if(assets[name])return <img className="technology-logo" src={assets[name]} alt="" aria-hidden="true" decoding="async"/>;
   if(devicons[name])return <i className={'technology-logo devicon-'+devicons[name]+' colored'} aria-hidden="true"/>;
